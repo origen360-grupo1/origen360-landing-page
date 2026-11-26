@@ -1,22 +1,31 @@
-/* Identidad visual y valores compartidos, sin dependencias externas. */
+/* Identidad visual V2 «Tinta y papel»: valores compartidos, sin dependencias externas.
+   Todos los pares de texto cumplen WCAG AA (ver informe de auditoría). */
 :root {
-    --color-brand: #214F42;
-    --color-primary: #2F6B57;
-    --color-support: #AFC9B5;
-    --color-background: #F7F5EF;
-    --color-surface: #FFFFFF;
-    --color-surface-tint: #EDF3EE;
-    --color-text: #1E3328;
-    --color-muted: #50645C;
-    --color-border: #D6E2D9;
-    --color-border-control: #6F897C;
-    --color-footer-text: #E5EEE8;
-    --color-focus: #214F42;
-    --color-error: #9D3434;
-    --color-warning: #75500B;
-    --color-warning-bg: #FFF4DF;
-    /* Inter se usa si está instalada. No se descarga ni se añade una fuente. */
-    --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    --color-brand: #0F241B;           /* verde noche: encabezados, hover, pie */
+    --color-primary: #1B4332;         /* verde bosque: marca y acción principal */
+    --color-support: #D9D2C3;         /* hilo: divisores y decoración, nunca texto */
+    --color-background: #F5F1E8;      /* marfil */
+    --color-surface: #FFFFFF;         /* papel */
+    --color-surface-tint: #ECE6D8;
+    --color-text: #15201A;            /* tinta */
+    --color-muted: #4D5851;
+    --color-border: #D9D2C3;
+    --color-border-control: #7A7566;  /* 4.08:1 sobre marfil */
+    --color-footer-text: #E9E4D6;
+    --color-focus: #1B4332;
+    --color-error: #9B2C2C;
+    --color-warning: #7A5200;
+    --color-warning-bg: #FBEFD2;
+    --color-accent: #A3441F;          /* terracota: sello, alertas, énfasis puntual */
+    --color-accent-ink: #FFFFFF;
+    --color-gold: #B88A2E;            /* ocre: solo sobre fondos oscuros */
+    --color-band: #0F241B;            /* franjas oscuras (cinta, visión, pie) */
+    --color-accent-hover: #8A3716;
+    color-scheme: light;
+    /* Sin descargas de fuentes (lo exige la prueba T03): titulares con una pila serif del sistema. */
+    --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    --font-head: 'Iowan Old Style', 'Palatino Linotype', Palatino, Cambria, 'Noto Serif', Georgia, serif;
+    --font-mono: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace;
     --space-1: 4px;
     --space-2: 8px;
     --space-3: 12px;
@@ -25,12 +34,12 @@
     --space-8: 32px;
     --space-12: 48px;
     --space-16: 64px;
-    --radius-control: 9px;
-    --radius-card: 14px;
-    --radius-panel: 18px;
-    --shadow-card: 0 6px 18px rgba(33, 79, 66, .06);
-    --shadow-card-hover: 0 10px 24px rgba(33, 79, 66, .12);
-    --transition-fast: 160ms ease;
+    --radius-control: 3px;
+    --radius-card: 4px;
+    --radius-panel: 6px;
+    --shadow-card: none;
+    --shadow-card-hover: 0 8px 20px -12px rgba(15, 36, 27, .35);
+    --transition-fast: 140ms ease;
 }
 
 /* Estilos generales - estructura semejante a la práctica de la semana 10 */
@@ -833,7 +842,7 @@ main:focus { outline: none; }
 .header a:active { background: var(--color-support); }
 .header .menu-btn, .header .nav-alertas-mobile { display: none; }
 .header [hidden] { display: none !important; }
-.origin-entry { --color-info: #21566B; --color-info-bg: #EDF5F8; padding: 64px 40px 96px; scroll-margin-top: 24px; }
+.origin-entry { --color-info: #3E4A43; --color-info-bg: #ECE6D8; padding: 64px 40px 96px; scroll-margin-top: 24px; }
 .origin-hero, .origin-operation { width: 100%; max-width: 1200px; margin-inline: auto; }
 .origin-hero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: start; }
 .origin-intro { grid-column: span 7; min-width: 0; overflow-wrap: anywhere; }
@@ -963,7 +972,9 @@ main:focus { outline: none; }
 .passport-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 32px; padding-bottom: 24px; }
 .passport-summary dt { font-size: 14px; color: var(--color-muted); margin-bottom: 8px; }
 .passport-summary dd, .passport-summary .pasaporte-disponibilidad { font-size: 16px; line-height: 1.5; font-weight: 600; color: var(--color-text); }
-.passport-document #pasaporte-navegacion { position: static; padding: 0; border: 0; background: transparent; border-radius: 0; box-shadow: none; }
+/* V2: la barra de pestañas vuelve a quedar fija (la V1 la había retirado). Con ella fija, los destinos de anclaje
+   reservan espacio con scroll-margin-top para que el foco nunca quede oculto bajo la barra (WCAG 2.4.11). */
+.passport-document #pasaporte-navegacion { position: sticky; top: 0; z-index: 4; padding: 12px 0 0; margin-inline: 0; border: 0; border-bottom: 1px solid var(--color-border); background: var(--color-surface); border-radius: 0; box-shadow: none; }
 .passport-tabs-help { font-size: 14px; color: var(--color-muted); margin-bottom: 8px; }
 .passport-tabs-help span { display: none; }
 .passport-document .pasaporte-tabs { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 8px; padding: 6px; margin: 0 -6px; }
@@ -972,7 +983,7 @@ main:focus { outline: none; }
 .passport-document .pasaporte-tab[aria-selected="true"] { box-shadow: inset 0 -3px var(--color-brand); background: var(--color-surface-tint); border-color: var(--color-primary); }
 .passport-document #pasaporte-paneles { padding-top: 16px; min-height: 0; }
 /* Ajuste de anclaje por retirada de la barra fija, sin rediseñar el contenido. */
-.passport-document #pasaporte-paneles [tabindex], .passport-document #leyenda-evidencia { scroll-margin-top: 24px; }
+.passport-document #pasaporte-paneles [tabindex], .passport-document #leyenda-evidencia { scroll-margin-top: 112px; }
 .passport-document .pasaporte-estado-grid { grid-template-columns: 1fr 1fr; margin: 48px 0 24px; padding-top: 24px; border-top: 1px solid var(--color-border); gap: 32px; }
 .passport-document .pasaporte-estado, .passport-document .pasaporte-cobertura { padding: 0; border: 0; background: transparent; border-radius: 0; }
 .passport-document .pasaporte-estado h4, .passport-document .pasaporte-cobertura h4 { font-size: 20px; font-weight: 600; margin-bottom: 12px; }
@@ -1289,4 +1300,435 @@ html:has(#inicio[data-entrada="teclado"]) { scroll-behavior: auto; }
 @media (max-width: 480px) {
     #para-quien .audience--media { grid-template-columns: minmax(0,1fr); row-gap: 16px; }
     #para-quien .audience-media img { aspect-ratio: 16 / 9; }
+}
+
+/* ==========================================================================
+   Origen360 V2 «Tinta y papel»
+   Capa final de presentación: tipografía, ritmo, componentes y movimiento.
+   Los tokens viven en :root; no cambia la estructura funcional ni los IDs.
+   ========================================================================== */
+
+/* Cinta de demostración: un único aviso persistente en lugar de varios con el mismo peso. */
+.demo-ribbon { background: var(--color-band); color: var(--color-footer-text); font-size: 13px; line-height: 1.4; padding: 8px max(16px, calc((100% - 1200px) / 2 + 40px)); }
+.demo-ribbon span { margin-right: 10px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--color-gold); }
+
+/* Escala tipográfica: 12 / 14 / 16 / 18 / 28 / 44 / 68. Titulares con serif del sistema. */
+h1, h2, .origin-sample h2, #lote-confirmacion h3, .passport-document .passport-identity h3, .origin-intent h3,
+#busqueda-resultados .consulta-resultados-cabecera h3, .cta-section h2 { font-family: var(--font-head); font-weight: 400; letter-spacing: -.015em; }
+.section-title h2 { font-size: clamp(30px, 1.6rem + 1.6vw, 44px); line-height: 1.1; color: var(--color-text); }
+.section-title p { font-size: 17px; line-height: 1.6; max-width: 62ch; }
+.overline { letter-spacing: .14em; font-weight: 700; }
+.consulta-identificador, .origin-lot-code, #resumen-codigo, .origin-intro .codigo-sugerido span { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* Hero */
+.header { background: var(--color-background); }
+.header .nav a { font-size: 15px; }
+.origin-entry { padding-top: 56px; }
+.origin-eyebrow { margin-bottom: 18px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--color-muted); }
+.origin-intro h1 { font-weight: 400; font-size: clamp(40px, 2rem + 3.4vw, 68px); line-height: 1.02; letter-spacing: -.025em; color: var(--color-text); max-width: 13ch; }
+.origin-intro h1 em { font-style: italic; color: var(--color-accent); }
+.origin-lead { color: var(--color-muted); }
+.origin-demo { padding: 2px 0 2px 12px; border-radius: 0; border-left: 2px solid var(--color-accent); background: transparent; color: var(--color-muted); }
+.origin-intro .consulta-modos { display: flex; gap: 28px; margin: 32px 0 24px; border-bottom: 1px solid var(--color-border); }
+.origin-intro .consulta-modo { min-height: 48px; padding: 12px 0; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: transparent; color: var(--color-muted); font-weight: 600; transition: color 160ms ease, border-color 220ms ease; }
+.origin-intro .consulta-modo:hover { color: var(--color-text); }
+.origin-intro .consulta-modo[aria-pressed="true"] { background: transparent; box-shadow: none; border-bottom-color: var(--color-accent); color: var(--color-text); font-weight: 700; }
+.origin-intro input { border: 1.5px solid var(--color-border-control); border-radius: var(--radius-control); font-family: var(--font-mono); font-size: 16px; }
+.origin-intro button, .origin-intro .codigo-sugerido { border-radius: var(--radius-control); }
+.origin-intro .codigo-sugerido { border-width: 1.5px; }
+.origin-intro .codigo-sugerido:hover { border-color: var(--color-text); }
+
+/* Tarjeta-documento del hero */
+.origin-sample { position: relative; border-radius: var(--radius-card); padding: 28px 32px 24px; }
+.origin-sample-heading { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: var(--color-muted); }
+.origin-sample-heading span:last-child { font-size: 11px; font-weight: 600; }
+.origin-sample-caption { margin-top: 16px; color: var(--color-muted); }
+.origin-sample h2 { font-size: clamp(32px, 2rem + 1vw, 42px); line-height: 1.1; color: var(--color-text); padding-right: 96px; }
+.origin-lot-code { font-size: 15px; }
+.origin-sample-data { margin-top: 12px; }
+.origin-sample-data div { padding: 8px 0; }
+.origin-sample-data dt { margin-bottom: 0; }
+.origin-stamp { position: absolute; right: 24px; top: 74px; width: 84px; height: 84px; display: grid; place-items: center; text-align: center; border: 1.5px solid var(--color-accent); border-radius: 50%; font-size: 10px; font-weight: 700; letter-spacing: .12em; line-height: 1.35; text-transform: uppercase; color: var(--color-accent); }
+.origin-index { list-style: none; counter-reset: rom; margin-top: 8px; border-top: 1px solid var(--color-border); }
+.origin-index li { counter-increment: rom; display: flex; gap: 14px; padding: 6px 0; border-bottom: 1px solid var(--color-border); font-size: 15px; }
+.origin-index li::before { content: counter(rom, upper-roman); width: 28px; font-family: var(--font-head); font-style: italic; color: var(--color-muted); }
+.origin-sample-limit { margin-top: 16px; padding-top: 0; border-top: 0; color: var(--color-muted); }
+
+/* Botones */
+.primary-btn, .secondary-btn, .cta-button { font-size: 15px; font-weight: 600; letter-spacing: .005em; min-height: 48px; border-radius: var(--radius-control); }
+.secondary-btn { border: 1.5px solid var(--color-text); color: var(--color-text); }
+.secondary-btn:hover { background: var(--color-surface-tint); }
+.cta-button { background: var(--color-accent); color: var(--color-accent-ink); }
+.cta-button:hover { background: var(--color-accent-hover); }
+.text-btn { color: var(--color-primary); }
+
+/* Superficies y contenedores */
+#busqueda-resultados, #lote-confirmacion, #pasaporte-resultado.passport-document { border-radius: var(--radius-card); }
+.passport-document .passport-identity h3 { font-size: clamp(30px, 1.6rem + 1.2vw, 40px); line-height: 1.1; color: var(--color-text); }
+.resultado-badge, #lote-confirmacion .resultado-badge, .passport-document .resultado-badge { border-radius: 2px; letter-spacing: .02em; }
+
+/* Pasaporte: pestañas fijas con subrayado, sin cajas */
+.passport-document .pasaporte-tabs { margin: 0; padding: 0; gap: 0; border: 0; }
+.passport-document .pasaporte-tab { min-height: 52px; padding: 12px 16px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: transparent; box-shadow: none; color: var(--color-muted); font-size: 15px; font-weight: 600; transition: color 160ms ease, border-color 220ms ease, background-color 160ms ease; }
+.passport-document .pasaporte-tab:hover { color: var(--color-text); background: var(--color-surface-tint); }
+.passport-document .pasaporte-tab[aria-selected="true"] { background: transparent; box-shadow: none; border-color: transparent; border-bottom-color: var(--color-accent); color: var(--color-text); font-weight: 700; }
+.passport-tabs-help { margin-bottom: 4px; }
+@media (max-width: 1023px) {
+    /* Degradados en los bordes que solo aparecen cuando hay más pestañas por desplazar. */
+    .passport-document .pasaporte-tabs {
+        background:
+            linear-gradient(90deg, var(--color-surface) 30%, transparent) left center / 40px 100% no-repeat local,
+            linear-gradient(270deg, var(--color-surface) 30%, transparent) right center / 40px 100% no-repeat local,
+            radial-gradient(farthest-side at 0 50%, rgba(15, 36, 27, .22), transparent) left center / 12px 100% no-repeat scroll,
+            radial-gradient(farthest-side at 100% 50%, rgba(15, 36, 27, .22), transparent) right center / 12px 100% no-repeat scroll,
+            var(--color-surface);
+    }
+    .passport-document .pasaporte-tab { white-space: nowrap; }
+}
+
+/* Ritmo de secciones: marfil, papel, marfil, trama, papel, franja oscura, marfil, pie oscuro */
+.problem-section { background: var(--color-background); border-block: 1px solid var(--color-border); }
+.beneficios { background: var(--color-surface); }
+.como-funciona { background: var(--color-background); }
+.step-icon span { width: auto; height: auto; margin: 0; background: none; font-family: var(--font-head); font-size: 56px; font-weight: 400; line-height: .9; color: var(--color-accent); }
+.step-icon { min-width: 44px; }
+.videos-section { background: var(--color-surface-tint); }
+.para-quien { background: var(--color-surface); }
+.audience-media { overflow: hidden; border-radius: var(--radius-card); }
+.audience-media figcaption { font-size: 13px; color: var(--color-muted); }
+#tecnologia { background: var(--color-band); color: var(--color-footer-text); border-block: 0; }
+#tecnologia .overline { color: var(--color-gold); }
+#tecnologia .section-title h2 { color: #FFFFFF; }
+#tecnologia .section-title p { color: #CFD8D1; }
+#tecnologia .tech-card + .tech-card { border-top-color: rgba(233, 228, 214, .28); }
+#tecnologia .tech-card h3 { color: var(--color-footer-text); font-family: var(--font-head); font-weight: 400; font-size: 24px; }
+#tecnologia .tech-card p { color: #CFD8D1; font-size: 16px; }
+#videos .video-card, .benefit-feature { border-radius: var(--radius-card); }
+.tech-tag { display: block; margin-bottom: 8px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-gold); }
+.cta-section { background: var(--color-background); border-top: 1px solid var(--color-border); }
+.cta-section h2 { color: var(--color-text); font-size: clamp(30px, 1.6rem + 1.2vw, 40px); }
+.footer-logo { border-radius: var(--radius-control); }
+
+/* Videos: el texto de estado rutinario queda solo para lectores de pantalla; errores e incompatibilidad siguen visibles. */
+.video-info { position: relative; }
+#videos .video-info .video-estado.estado-cargando, #videos .video-info .video-estado.estado-listo, #videos .video-info .video-estado.estado-esperando { position: absolute; padding: 0; border: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+
+/* Movimiento: una entrada del hero, elevación de tarjetas y fundido entre paneles. Todo transform/opacity. */
+.video-card, .audience, .benefit-feature, .tech-card { transition: transform 180ms cubic-bezier(.23, 1, .32, 1), border-color 180ms ease, box-shadow 180ms ease; }
+.audience-media img { transition: transform 320ms cubic-bezier(.23, 1, .32, 1); }
+@media (hover: hover) and (pointer: fine) {
+    .video-card:hover, .audience:hover, .benefit-feature:hover { transform: translateY(-2px); box-shadow: var(--shadow-card-hover); }
+    .audience:hover .audience-media img { transform: scale(1.02); }
+    .primary-btn:not(:disabled):hover, .cta-button:hover { transform: translateY(-1px); }
+}
+@keyframes v2-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes v2-stamp { from { opacity: 0; transform: scale(1.12); } to { opacity: 1; transform: none; } }
+@keyframes v2-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+    .origin-eyebrow, .origin-intro h1, .origin-lead, .origin-demo, .origin-intro .consulta-modos, .origin-intro .consulta-entrada, .origin-sample { animation: v2-rise 520ms cubic-bezier(.23, 1, .32, 1) backwards; }
+    .origin-intro h1 { animation-delay: 60ms; }
+    .origin-lead { animation-delay: 120ms; }
+    .origin-demo { animation-delay: 160ms; }
+    .origin-intro .consulta-modos { animation-delay: 200ms; }
+    .origin-intro .consulta-entrada { animation-delay: 240ms; }
+    .origin-sample { animation-delay: 180ms; }
+    .origin-stamp { animation: v2-stamp 240ms ease-out 620ms backwards; }
+    .passport-document .pasaporte-seccion:not([hidden]) { animation: v2-fade 180ms ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .video-card, .audience, .benefit-feature, .tech-card, .audience-media img { transition: none; }
+}
+
+/* Móvil */
+@media (max-width: 1023px) {
+    .demo-ribbon { padding-inline: 24px; }
+    .origin-sample-data, .origin-index { display: none; }
+    .origin-stamp { top: 62px; width: 68px; height: 68px; font-size: 9px; }
+    .origin-sample h2 { padding-right: 80px; }
+}
+@media (max-width: 479px) {
+    .demo-ribbon { padding-inline: 16px; font-size: 12px; }
+    .origin-intro h1 { font-size: 40px; }
+    .origin-intro .consulta-modos { gap: 20px; flex-wrap: wrap; }
+    .origin-intro .consulta-modo { flex-basis: auto; }
+}
+
+/* Tarjeta del hero con acción real: abre la confirmación del lote de ejemplo (mismo flujo que los chips). */
+.origin-sample .origin-sample-open { display: inline-flex; align-items: center; gap: 10px; width: auto; min-height: 48px; margin-top: 20px; padding: 12px 18px; border: 0; border-radius: var(--radius-control); background: var(--color-primary); color: var(--color-surface); font-size: 15px; font-weight: 600; cursor: pointer; transition: background-color 140ms ease, transform 120ms ease; }
+.origin-sample .origin-sample-open:hover { background: var(--color-brand); }
+.origin-sample .origin-sample-open:active { transform: translateY(1px); }
+.origin-sample .origin-sample-open span { font-family: var(--font-body); font-size: 15px; }
+
+/* ==========================================================================
+   V2.1 Movimiento y capa visual
+   Patrones tomados de Motion (variantes escalonadas, layoutId, resorte), hechos en CSS y API nativa.
+   Todo es transform/opacity y está detrás de prefers-reduced-motion.
+   ========================================================================== */
+:root { --spring: linear(0, .38 6%, .76 13%, 1.02 22%, 1.1 29%, 1.07 36%, 1.01 50%, .99 62%, 1 100%); --ease-out: cubic-bezier(.23, 1, .32, 1); }
+
+/* 1. Indicador deslizante de las pestañas (equivalente a layoutId) */
+.pasaporte-tabs { position: relative; }
+.tab-indicator { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--color-accent); pointer-events: none; transition: transform 260ms var(--ease-out), width 260ms var(--ease-out); }
+.has-indicator .pasaporte-tab[aria-selected="true"] { border-bottom-color: transparent; }
+
+/* 5. Resorte al soltar los botones; se hunden al pulsar */
+.primary-btn, .secondary-btn, .cta-button, .codigo-sugerido, .text-btn, .menu-btn, .consulta-modo { transition: transform 420ms var(--spring), background-color 140ms ease, border-color 140ms ease, color 140ms ease; }
+.primary-btn:not(:disabled):active, .secondary-btn:not(:disabled):active, .cta-button:active, .codigo-sugerido:active { transform: scale(.97); transition-duration: 90ms, 140ms, 140ms, 140ms; }
+#contenido-principal[data-entrada="puntero"] #consulta :is(.primary-btn, .secondary-btn, .codigo-sugerido):not(:disabled):not(:active) { transition: transform 420ms var(--spring), background-color 140ms ease, border-color 140ms ease, color 140ms ease; }
+.video-play { transition: transform 380ms var(--spring), background-color 140ms ease; }
+.video-card:hover .video-play { transform: scale(1.1); background: rgba(255, 255, 255, .32); }
+
+/* Decoración del hero: curvas de nivel, tinta bajo «alimento», tarjeta con aire de pasaporte */
+.origin-entry { position: relative; overflow-x: clip; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .14 0 0 0 0 .1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E"); }
+.origin-entry > * { position: relative; z-index: 1; }
+.origin-intro h1 em { position: relative; display: inline-block; }
+.ink-underline { position: absolute; left: 0; bottom: -.04em; width: 100%; height: .2em; overflow: visible; }
+.ink-underline path { fill: none; stroke: var(--color-accent); stroke-width: 2.6; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.origin-sample { isolation: isolate; }
+.origin-sample::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 150px; z-index: -1; border-radius: inherit; pointer-events: none; background: repeating-radial-gradient(circle at 88% -10%, transparent 0 6px, rgba(27, 67, 50, .075) 6px 7px); -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+.origin-mrz { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--color-border-control); font-family: var(--font-mono); font-size: 11px; line-height: 1.5; letter-spacing: .08em; color: var(--color-muted); overflow: hidden; white-space: nowrap; }
+
+/* Hoja de ruta de «Visión tecnológica» */
+.roadmap { display: block; width: 100%; max-width: 440px; height: auto; margin-top: 32px; overflow: visible; }
+.roadmap .rm-line { stroke: rgba(233, 228, 214, .35); stroke-width: 1.5; stroke-dasharray: 1; }
+.roadmap .rm-now { fill: var(--color-gold); }
+.roadmap .rm-ring { fill: none; stroke: var(--color-gold); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; opacity: 0; }
+.roadmap .rm-next { fill: var(--color-brand); stroke: rgba(233, 228, 214, .6); stroke-width: 1.5; }
+.roadmap text { fill: #CFD8D1; font-family: var(--font-body); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+
+@keyframes v2-draw-x { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes v2-draw-y { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes v2-pulse { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(3); } }
+@keyframes v2-pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+    /* 3. Transiciones entre pasos: búsqueda, confirmación, pasaporte y recepción */
+    #busqueda-resultados:not([hidden]), #lote-confirmacion:not([hidden]), #pasaporte-resultado:not([hidden]),
+    .recepcion-panel:not([hidden]), .traza-detalle:not([hidden]), .evidencia-detalle:not([hidden]), .alerta-detalle:not([hidden]),
+    .analisis-resultado:not([hidden]), .analisis-desplegable:not([hidden]) { animation: v2-rise 360ms var(--ease-out) backwards; }
+    .consulta-progreso li[aria-current="step"] span { animation: v2-pop 320ms var(--spring) backwards; }
+
+    /* 2. Escalonado de hijos (staggerChildren) */
+    .origin-index li { animation: v2-rise 420ms var(--ease-out) backwards; }
+    .origin-index li:nth-child(1) { animation-delay: 320ms; }
+    .origin-index li:nth-child(2) { animation-delay: 375ms; }
+    .origin-index li:nth-child(3) { animation-delay: 430ms; }
+    .origin-index li:nth-child(4) { animation-delay: 485ms; }
+    .origin-index li:nth-child(5) { animation-delay: 540ms; }
+
+    .pasaporte-seccion:not([hidden]) .pasaporte-actores > div,
+    .pasaporte-seccion:not([hidden]) .evidencias-lista > li,
+    .pasaporte-seccion:not([hidden]) .alertas-lista > li,
+    .pasaporte-seccion:not([hidden]) .trazabilidad-lista > li,
+    .pasaporte-seccion:not([hidden]) .analisis-resumen-grid > *,
+    #busqueda-resultados .consulta-lista > li { animation: v2-rise 380ms var(--ease-out) backwards; }
+    .pasaporte-seccion:not([hidden]) .pasaporte-actores > div:nth-child(1) { animation-delay: 80ms; }
+    .pasaporte-seccion:not([hidden]) .pasaporte-actores > div:nth-child(2) { animation-delay: 135ms; }
+    .pasaporte-seccion:not([hidden]) .pasaporte-actores > div:nth-child(3) { animation-delay: 190ms; }
+    .pasaporte-seccion:not([hidden]) .pasaporte-actores > div:nth-child(4) { animation-delay: 245ms; }
+    .pasaporte-seccion:not([hidden]) .pasaporte-actores > div:nth-child(5) { animation-delay: 300ms; }
+    .pasaporte-seccion:not([hidden]) .pasaporte-actores > div:nth-child(6) { animation-delay: 355ms; }
+    .pasaporte-seccion:not([hidden]) .evidencias-lista > li:nth-child(1) { animation-delay: 80ms; }
+    .pasaporte-seccion:not([hidden]) .evidencias-lista > li:nth-child(2) { animation-delay: 135ms; }
+    .pasaporte-seccion:not([hidden]) .evidencias-lista > li:nth-child(3) { animation-delay: 190ms; }
+    .pasaporte-seccion:not([hidden]) .evidencias-lista > li:nth-child(4) { animation-delay: 245ms; }
+    .pasaporte-seccion:not([hidden]) .evidencias-lista > li:nth-child(5) { animation-delay: 300ms; }
+    .pasaporte-seccion:not([hidden]) .evidencias-lista > li:nth-child(6) { animation-delay: 355ms; }
+    .pasaporte-seccion:not([hidden]) .alertas-lista > li:nth-child(1) { animation-delay: 80ms; }
+    .pasaporte-seccion:not([hidden]) .alertas-lista > li:nth-child(2) { animation-delay: 135ms; }
+    .pasaporte-seccion:not([hidden]) .alertas-lista > li:nth-child(3) { animation-delay: 190ms; }
+    .pasaporte-seccion:not([hidden]) .alertas-lista > li:nth-child(4) { animation-delay: 245ms; }
+    .pasaporte-seccion:not([hidden]) .alertas-lista > li:nth-child(5) { animation-delay: 300ms; }
+    .pasaporte-seccion:not([hidden]) .alertas-lista > li:nth-child(6) { animation-delay: 355ms; }
+    .pasaporte-seccion:not([hidden]) .trazabilidad-lista > li:nth-child(1) { animation-delay: 80ms; }
+    .pasaporte-seccion:not([hidden]) .trazabilidad-lista > li:nth-child(2) { animation-delay: 135ms; }
+    .pasaporte-seccion:not([hidden]) .trazabilidad-lista > li:nth-child(3) { animation-delay: 190ms; }
+    .pasaporte-seccion:not([hidden]) .trazabilidad-lista > li:nth-child(4) { animation-delay: 245ms; }
+    .pasaporte-seccion:not([hidden]) .trazabilidad-lista > li:nth-child(5) { animation-delay: 300ms; }
+    .pasaporte-seccion:not([hidden]) .trazabilidad-lista > li:nth-child(6) { animation-delay: 355ms; }
+    .pasaporte-seccion:not([hidden]) .analisis-resumen-grid > *:nth-child(1) { animation-delay: 80ms; }
+    .pasaporte-seccion:not([hidden]) .analisis-resumen-grid > *:nth-child(2) { animation-delay: 135ms; }
+    .pasaporte-seccion:not([hidden]) .analisis-resumen-grid > *:nth-child(3) { animation-delay: 190ms; }
+    .pasaporte-seccion:not([hidden]) .analisis-resumen-grid > *:nth-child(4) { animation-delay: 245ms; }
+    .pasaporte-seccion:not([hidden]) .analisis-resumen-grid > *:nth-child(5) { animation-delay: 300ms; }
+    .pasaporte-seccion:not([hidden]) .analisis-resumen-grid > *:nth-child(6) { animation-delay: 355ms; }
+    #busqueda-resultados .consulta-lista > li:nth-child(1) { animation-delay: 80ms; }
+    #busqueda-resultados .consulta-lista > li:nth-child(2) { animation-delay: 135ms; }
+    #busqueda-resultados .consulta-lista > li:nth-child(3) { animation-delay: 190ms; }
+    #busqueda-resultados .consulta-lista > li:nth-child(4) { animation-delay: 245ms; }
+    #busqueda-resultados .consulta-lista > li:nth-child(5) { animation-delay: 300ms; }
+    #busqueda-resultados .consulta-lista > li:nth-child(6) { animation-delay: 355ms; }
+
+    /* 4. La línea de tiempo se dibuja etapa por etapa */
+    .consulta-pasaporte .trazabilidad-lista li:not(:last-child)::after { transform-origin: top; animation: v2-draw-y 260ms ease-out backwards; }
+    .consulta-pasaporte .trazabilidad-lista li:not(:last-child)::after:nth-child(1) { animation-delay: 220ms; }
+    .consulta-pasaporte .trazabilidad-lista li:not(:last-child)::after:nth-child(2) { animation-delay: 310ms; }
+    .consulta-pasaporte .trazabilidad-lista li:not(:last-child)::after:nth-child(3) { animation-delay: 400ms; }
+    .consulta-pasaporte .trazabilidad-lista li:not(:last-child)::after:nth-child(4) { animation-delay: 490ms; }
+    .consulta-pasaporte .trazabilidad-lista li:not(:last-child)::after:nth-child(5) { animation-delay: 580ms; }
+    .consulta-pasaporte .trazabilidad-lista li:not(:last-child)::after:nth-child(6) { animation-delay: 670ms; }
+
+    /* Subrayado de tinta bajo «alimento» */
+    .ink-underline path { animation: v2-draw-x 720ms var(--ease-out) 760ms backwards; }
+
+    /* Hoja de ruta: se dibuja una sola vez al entrar en pantalla */
+    #tecnologia.in-view .rm-line { animation: v2-draw-x 900ms var(--ease-out) backwards; }
+    #tecnologia.in-view .rm-next { animation: v2-pop 360ms var(--spring) backwards; }
+    #tecnologia.in-view .rm-next:nth-of-type(3) { animation-delay: 300ms; }
+    #tecnologia.in-view .rm-next:nth-of-type(4) { animation-delay: 520ms; }
+    #tecnologia.in-view .rm-next:nth-of-type(5) { animation-delay: 740ms; }
+    #tecnologia.in-view .rm-ring { animation: v2-pulse 1.8s ease-out 400ms 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .tab-indicator, .primary-btn, .secondary-btn, .cta-button, .codigo-sugerido, .text-btn, .menu-btn, .consulta-modo, .video-play { transition: none; }
+}
+@media (max-width: 1023px) {
+    .origin-mrz { display: none; }
+}
+
+/* ==========================================================================
+   V2.2 Modo oscuro, QR del lote y recorrido guiado
+   El modo oscuro redefine los mismos tokens; los componentes no cambian.
+   El modo claro es el predeterminado; el botón «Modo oscuro» aplica data-theme="dark" y se recuerda en este navegador.
+   ========================================================================== */
+:root[data-theme="dark"] {
+        --color-brand: #D5EADB;
+        --color-primary: #8FCBA6;
+        --color-support: #2B3A31;
+        --color-background: #0E1411;
+        --color-surface: #151E19;
+        --color-surface-tint: #1C2922;
+        --color-text: #ECE7DA;
+        --color-muted: #A9B3AC;
+        --color-border: #2B3A31;
+        --color-border-control: #7F8D84;
+        --color-footer-text: #E9E4D6;
+        --color-focus: #8FCBA6;
+        --color-error: #F2918E;
+        --color-warning: #E8BC66;
+        --color-warning-bg: #2E2410;
+        --color-accent: #E58A63;
+        --color-accent-ink: #1A0E08;
+        --color-accent-hover: #F0A080;
+        --color-gold: #D4A94A;
+        --color-band: #070B09;
+        --shadow-card-hover: 0 10px 24px -12px rgba(0, 0, 0, .7);
+        color-scheme: dark;
+}
+:root[data-theme="dark"] .header .brand-logo, :root[data-theme="dark"] .footer-logo { background: #F5F1E8; padding: 6px 10px; border-radius: var(--radius-control); }
+:root[data-theme="dark"] .audience-media img, :root[data-theme="dark"] .video-player { filter: brightness(.9) contrast(1.03); }
+:root[data-theme="dark"] .video-placeholder { color: #FFFFFF; }
+:root[data-theme="dark"] .origin-sample::before { background: repeating-radial-gradient(circle at 88% -10%, transparent 0 6px, rgba(143, 203, 166, .1) 6px 7px); }
+:root[data-theme="dark"] .origin-entry { --color-info: #C9D2CB; --color-info-bg: #1C2922; }
+:root[data-theme="dark"] #tecnologia { border-block: 1px solid var(--color-border); }
+
+/* Pie: franja oscura propia en ambos modos */
+.footer { background-color: var(--color-band); }
+.footer h2 { color: var(--color-footer-text); }
+.footer :focus-visible { outline-color: var(--color-footer-text); box-shadow: 0 0 0 3px var(--color-band); }
+
+/* Botón de tema dentro del menú principal */
+.header .nav .tema-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 12px 4px; border: 0; border-radius: 4px; background: transparent; color: var(--color-brand); font: 600 15px/1.2 var(--font-body); cursor: pointer; }
+.header .nav .tema-btn:hover { background: var(--color-surface-tint); text-decoration: underline; text-underline-offset: 6px; }
+.tema-btn svg { flex: none; }
+.tema-btn .i-sol { display: none; }
+.tema-btn[aria-pressed="true"] .i-luna { display: none; }
+.tema-btn[aria-pressed="true"] .i-sol { display: inline; }
+@supports (view-transition-name: none) {
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+    ::view-transition-old(root) { z-index: 1; }
+    ::view-transition-new(root) { z-index: 2; }
+}
+
+/* QR del lote en la tarjeta del pasaporte (siempre oscuro sobre claro, también en modo oscuro) */
+.passport-qr { position: relative; display: grid; justify-items: start; gap: 8px; margin: 0; }
+.passport-qr[hidden] { display: none; }
+.passport-qr .qr-box { position: relative; width: 112px; height: 112px; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: #F5F1E8; }
+.passport-qr svg { display: block; width: 100%; height: 100%; }
+.passport-qr figcaption { display: grid; gap: 2px; font-size: 12px; letter-spacing: .04em; color: var(--color-muted); }
+.passport-qr code { font-family: var(--font-mono); font-size: 12px; color: var(--color-text); }
+.qr-box::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 28%; opacity: 0; pointer-events: none; transform: translateY(-100%); background: linear-gradient(180deg, rgba(163, 68, 31, 0) 0%, rgba(163, 68, 31, .28) 85%, rgba(163, 68, 31, .95) 100%); }
+
+/* Recorrido guiado */
+.tour { position: fixed; z-index: 60; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); width: min(380px, calc(100vw - 32px)); display: grid; gap: 6px; padding: 20px 20px 16px; background: var(--color-surface); color: var(--color-text); border: 1.5px solid var(--color-text); border-radius: var(--radius-card); box-shadow: 0 18px 40px -16px rgba(15, 36, 27, .45); }
+.tour[hidden] { display: none; }
+.tour-contador { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-muted); }
+.tour-titulo { font-family: var(--font-head); font-size: 24px; line-height: 1.15; }
+.tour-texto { font-size: 15px; line-height: 1.55; color: var(--color-muted); }
+.tour-puntos { display: flex; gap: 6px; margin: 6px 0 2px; }
+.tour-puntos i { display: block; width: 22px; height: 3px; border-radius: 2px; background: var(--color-border); transition: width 260ms var(--ease-out), background-color 200ms ease; }
+.tour-puntos i.activo { width: 40px; background: var(--color-accent); }
+.tour-puntos i.hecho { background: var(--color-primary); }
+.tour-acciones { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.tour-acciones [hidden] { display: none; }
+.tour-espacio { flex: 1; }
+.tour-objetivo { outline: 3px solid var(--color-accent); outline-offset: 6px; border-radius: var(--radius-card); scroll-margin-top: 96px; }
+.tour-repetir { margin: 0 0 8px; }
+@media (max-width: 640px) {
+    .tour { left: 12px; right: 12px; width: auto; bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
+}
+@keyframes v2-scan { 0% { opacity: .95; transform: translateY(-100%); } 100% { opacity: 0; transform: translateY(380%); } }
+@keyframes v2-qr-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes v2-ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 55%, transparent); } 100% { box-shadow: 0 0 0 18px transparent; } }
+@media (prefers-reduced-motion: no-preference) {
+    .qr-nuevo .qr-box svg { animation: v2-qr-in 420ms var(--ease-out) backwards; }
+    .qr-nuevo .qr-box::after { animation: v2-scan 1100ms ease-in-out 280ms 1 both; }
+    .tour:not([hidden]) { animation: v2-rise 360ms var(--ease-out) backwards; }
+    .tour-objetivo { animation: v2-ring 1400ms ease-out 2; }
+}
+
+/* ==========================================================================
+   V2.3 Ruta de «Cómo funciona» y sello de la revisión
+   ========================================================================== */
+
+/* Ruta: una línea sobre los tres pasos que se dibuja al pasar el cursor.
+   En pantallas táctiles (sin hover) y con movimiento reducido queda dibujada. */
+.steps { position: relative; }
+.steps .step { position: relative; padding: 28px 7px 15px 0; }
+.steps .step::before, .steps .step::after { content: ""; position: absolute; top: 0; left: 0; right: -20px; height: 2px; }
+.steps .step:last-child::before { display: none; }
+.steps .step::before { background: var(--color-border); }
+.steps .step::after { background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform 480ms var(--ease-out); }
+.steps .step-icon::before { content: ""; position: absolute; top: -5px; left: 0; width: 12px; height: 12px; z-index: 1; border-radius: 50%; background: var(--color-surface); border: 2px solid var(--color-border-control); transition: background-color 200ms ease, border-color 200ms ease, transform 360ms var(--spring); }
+.steps .step:last-child::after { display: none; }
+@media (hover: hover) and (pointer: fine) {
+    .steps:hover .step::after { transform: none; }
+    .steps:hover .step:nth-child(2)::after { transition-delay: 480ms; }
+    .steps:hover .step-icon::before { background: var(--color-accent); border-color: var(--color-accent); transform: scale(1.25); }
+    .steps:hover .step:nth-child(2) .step-icon::before { transition-delay: 480ms; }
+    .steps:hover .step:nth-child(3) .step-icon::before { transition-delay: 960ms; }
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+    .steps .step::after { transform: none; transition: none; }
+    .steps .step-icon::before { background: var(--color-accent); border-color: var(--color-accent); transition: none; }
+}
+@media (max-width: 768px) {
+    /* En una columna la ruta baja por el lado izquierdo */
+    .steps { gap: 0; }
+    .steps .step { padding: 8px 0 24px 28px; }
+    .steps .step::before, .steps .step::after { top: 0; bottom: -2px; left: 0; right: auto; width: 2px; height: auto; }
+    .steps .step:last-child::before, .steps .step:last-child::after { bottom: 24px; }
+    .steps .step::after { transform: scaleY(0); transform-origin: top; }
+    .steps .step-icon::before { top: 10px; left: -5px; }
+    .steps:hover .step::after { transform: none; }
+    .steps .step:last-child::after { display: none; }
+}
+
+/* Sello: queda visible en cuanto la revisión está registrada y se estampa con animación al registrarla */
+.recepcion-registro { position: relative; }
+.recepcion-registro.registrada { padding-right: 148px; }
+.recepcion-registro.registrada::after { content: "Revisión\A interna\A simulada"; content: "Revisión\A interna\A simulada" / ""; white-space: pre; position: absolute; right: 24px; top: 50%; width: 100px; height: 100px; display: grid; place-items: center; text-align: center; transform: translateY(-50%) rotate(-8deg); border: 2px solid var(--color-accent); border-radius: 50%; box-shadow: inset 0 0 0 5px var(--color-background), inset 0 0 0 6.5px var(--color-accent); color: var(--color-accent); font-size: 10px; font-weight: 800; letter-spacing: .14em; line-height: 1.5; text-transform: uppercase; pointer-events: none; }
+.recepcion-registro.registrada::before { content: ""; position: absolute; right: 24px; top: 50%; width: 100px; height: 100px; border: 2px solid var(--color-accent); border-radius: 50%; opacity: 0; transform: translateY(-50%); pointer-events: none; }
+@keyframes v2-sello { 0% { opacity: 0; transform: translateY(-50%) rotate(-8deg) scale(2); } 52% { opacity: 1; transform: translateY(-50%) rotate(-8deg) scale(.92); } 72% { transform: translateY(-50%) rotate(-8deg) scale(1.05); } 100% { opacity: 1; transform: translateY(-50%) rotate(-8deg) scale(1); } }
+@keyframes v2-onda { 0% { opacity: .6; transform: translateY(-50%) scale(1); } 100% { opacity: 0; transform: translateY(-50%) scale(1.9); } }
+@keyframes v2-golpe { 0%, 100% { translate: 0 0; } 50% { translate: 0 2px; } }
+@media (prefers-reduced-motion: no-preference) {
+    .recepcion-registro.sello-nuevo::after { animation: v2-sello 560ms cubic-bezier(.3, 1.3, .5, 1) backwards; }
+    .recepcion-registro.sello-nuevo::before { animation: v2-onda 620ms ease-out 300ms 1 backwards; }
+    .recepcion-registro.sello-nuevo { animation: v2-golpe 140ms ease-out 300ms 1; }
+}
+@media (max-width: 640px) {
+    .recepcion-registro.registrada { padding-right: 104px; }
+    .recepcion-registro.registrada::after, .recepcion-registro.registrada::before { right: 14px; top: 44px; width: 72px; height: 72px; font-size: 8px; letter-spacing: .1em; }
+    .recepcion-registro.registrada::after { box-shadow: inset 0 0 0 4px var(--color-background), inset 0 0 0 5px var(--color-accent); }
 }

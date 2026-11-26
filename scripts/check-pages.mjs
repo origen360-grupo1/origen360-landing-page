@@ -50,7 +50,7 @@ for (const [name, file] of files) {
     } else if (name.endsWith('.css')) {
         const text = await readFile(file.absolute, 'utf8');
         assert(!/@import\b/i.test(text), 'Se encontró una importación CSS no prevista: ' + name);
-        for (const match of text.matchAll(/url\(\s*['"]?([^)'"\s]+)['"]?\s*\)/g)) links.push({ document: name, value: match[1], kind: 'url', navigation: false });
+        for (const match of text.matchAll(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)'"\s]+))\s*\)/g)) links.push({ document: name, value: match[1] ?? match[2] ?? match[3], kind: 'url', navigation: false });
     } else if (name.endsWith('.svg')) {
         const text = await readFile(file.absolute, 'utf8');
         // xmlns es un identificador XML; no es una petición HTTP ni contenido mixto.
@@ -60,7 +60,9 @@ for (const [name, file] of files) {
     } else if (name.endsWith('.js')) {
         const text = await readFile(file.absolute, 'utf8');
         assert(!/fetch\s*\(|XMLHttpRequest|new\s+WebSocket|import\s*\(/.test(text), 'Se encontró una dependencia de red no prevista en ' + name);
-        assert(!/["'`]http:\/\//i.test(text), 'Se encontró una URL HTTP en el script: ' + name);
+        // El namespace SVG es un identificador XML, no una solicitud de red.
+        const scriptWithoutSvgNamespace = text.replace(/\bxmlns="http:\/\/www\.w3\.org\/2000\/svg"/g, '');
+        assert(!/["'`]http:\/\//i.test(scriptWithoutSvgNamespace), 'Se encontró una URL HTTP en el script: ' + name);
     }
 }
 

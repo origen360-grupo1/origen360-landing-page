@@ -57,7 +57,7 @@ node tests/run.mjs
 node scripts/check-pages.mjs
 ```
 
-Resultado actual: **44/44 pruebas satisfactorias** (36 funcionales y 8 técnicas) y **preflight correcto**. Una ejecución anterior de esta configuración, con 27 pruebas funcionales y 8 técnicas, dio 35/35.
+Resultado actual: **54/54 pruebas satisfactorias** (36 funcionales, 8 técnicas y 10 de sesión/reportes) y **preflight correcto**. Una ejecución anterior de esta configuración, con 27 pruebas funcionales y 8 técnicas, dio 35/35.
 
 El validador de Pages es de solo lectura y no genera un build o archivo comprimido. Comprueba:
 
@@ -93,6 +93,6 @@ No se encontraron recursos HTTP ni configuraciones que exijan HTTP. La direcció
 
 Las revisiones de recepción son locales al navegador y origen. Los registros de `file:` o `localhost` no se trasladan automáticamente al origen de GitHub Pages. No hay sincronización ni verificación oficial. Inter continúa dependiendo de su instalación local o de las alternativas del sistema.
 
-Quedan por verificar tras el despliegue: la ejecución real de Actions, los permisos efectivos de Pages, la reproducción y carga por HTTPS, el comportamiento responsive, el lector de pantalla, la cámara física y la recarga/persistencia en el origen final. Las 44 pruebas automáticas usan DOM y APIs controlados.
+Quedan por verificar tras el despliegue: la ejecución real de Actions, los permisos efectivos de Pages, la reproducción y carga por HTTPS, el comportamiento responsive, el lector de pantalla, la cámara física y la recarga/persistencia en el origen final. Las 54 pruebas automáticas usan DOM y APIs controlados.
 
 Referencias oficiales consultadas: [workflows personalizados de Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages), [fuente de publicación](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), [límites de Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits), [archivos grandes](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github).

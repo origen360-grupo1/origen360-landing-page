@@ -1,6 +1,7 @@
 // Ejecutar desde la raíz: node tests/run.mjs (Node.js 20 o posterior).
 import './functional.test.mjs';
 import './technical.test.mjs';
+import './sesion-reportes.test.mjs';
 import { runTests } from './helpers/test-runner.mjs';
 
 export const result = await runTests();

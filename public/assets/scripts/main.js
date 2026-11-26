@@ -180,6 +180,9 @@ const datosDemo = congelarDatos({
     ]
 });
 
+// Solo lectura para «Reportes y analítica»: comparte el mismo conjunto de demostración (congelado), sin duplicarlo.
+if (typeof window !== 'undefined') window.Origen360Datos = datosDemo;
+
 // Única identidad activa. El texto del campo no se considera un lote consultado.
 let loteActivoId = null;
 
@@ -1715,7 +1718,7 @@ function pintarRevisionRecepcion(lectura) {
     document.getElementById('recepcion-registro').className = 'recepcion-registro' + (guardado ? ' registrada' : error || invalido ? ' registro-error' : '');
     document.getElementById('recepcion-registro-estado').textContent = guardado ? 'Revisión interna simulada registrada' :
         invalido ? 'Registro local inválido' : error ? 'Almacenamiento local no disponible' : 'Revisión aún no registrada';
-    document.getElementById('recepcion-registro-detalle').textContent = guardado ? 'Registro recuperado para ' + contexto.lote.id + ' en este navegador. No es una certificación sanitaria.' :
+    document.getElementById('recepcion-registro-detalle').textContent = guardado ? 'Registro guardado para ' + contexto.lote.id + ' en este navegador. No es una certificación sanitaria.' :
         invalido ? 'No se puede recuperar una revisión válida. Puedes descartar expresamente el registro inválido para este lote.' :
             error ? 'No pudimos leer el almacenamiento del navegador. Puedes volver a intentar; no se confirma ningún registro guardado.' : 'Al seleccionar Registrar revisión interna se guardará la constancia interna simulada de este lote.';
     document.getElementById('recepcion-revision-previa').textContent = guardado ? 'Revisión interna simulada previa: ' + formatearFechaRecepcion(lectura.registro.fechaHora) + '. Disponible en este navegador.' :

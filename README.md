@@ -53,6 +53,9 @@ Las contribuciones de cada integrante pueden consultarse en el historial de comm
 - **Alertas de demostración** con fuente y alcance.
 - **Análisis preventivo simulado** con factores y explicación (regla documental, sin IA ni modelos).
 - **Recepción comercial** guiada en tres pasos, con registro de revisión interna guardado en `localStorage`.
+- **Sesión de demostración** por rol, sin contraseña ni autenticación real.
+- **Reportes comerciales** con filtros, gráficos y exportación CSV; fuentes de demostración y revisiones locales rotuladas.
+- **Modo de color y recorrido guiado** como apoyo de interfaz.
 - **Videos ilustrativos** (cosecha, distribución y mercado), que solo se descargan al reproducirlos.
 - **Diseño responsive** para móvil, tableta y escritorio.
 
@@ -80,6 +83,7 @@ La sección «Nuestra visión tecnológica» describe capacidades futuras (Big D
 - `public/index.html`: estructura y contenido de la landing, la consulta, el pasaporte y la recepción.
 - `public/assets/styles/styles.css`: estilos, con colores, tipografía y espaciados definidos como variables CSS.
 - `public/assets/scripts/main.js`: datos de demostración, búsqueda y confirmación, pasaporte y sus paneles, recepción, escaneo QR y estados de los videos.
+- Scripts complementarios: `motion.js`, `theme.js`, `qr.js`, `tour.js`, `reportes-datos.js`, `sesion.js` y `reportes.js`. Estilos complementarios: `paneles.css` y `apple.css`.
 - Sin backend: los datos son un conjunto fijo dentro de `main.js` y las revisiones de recepción se guardan en `localStorage` del navegador.
 
 ## 6. Estructura del proyecto
@@ -98,9 +102,11 @@ origen360-landing-page/
 │   └── assets/
 │       ├── images/
 │       ├── scripts/
-│       │   └── main.js
+│       │   ├── main.js
+│       │   ├── motion.js, theme.js, qr.js, tour.js
+│       │   └── reportes-datos.js, sesion.js, reportes.js
 │       ├── styles/
-│       │   └── styles.css
+│       │   └── styles.css, paneles.css, apple.css
 │       └── videos/
 ├── scripts/
 │   └── check-pages.mjs
@@ -108,6 +114,7 @@ origen360-landing-page/
 │   ├── helpers/
 │   ├── functional.test.mjs
 │   ├── technical.test.mjs
+│   ├── sesion-reportes.test.mjs
 │   └── run.mjs
 ├── .gitattributes
 ├── .gitignore
@@ -134,12 +141,13 @@ Solo `public/` se publica en GitHub Pages. `Origen360_Requisitos_Codex_AV2.md` c
 Requieren Node.js 20 o superior:
 
 ```bash
-node tests/run.mjs            # 44 pruebas: 36 funcionales y 8 técnicas
+node tests/run.mjs            # 54 pruebas: 36 funcionales, 8 técnicas y 10 de sesión/reportes
 node scripts/check-pages.mjs  # preflight de publicación en GitHub Pages
 ```
 
 - **Funcionales (36):** ejecutan `main.js` en un entorno DOM simulado y cubren búsqueda y confirmación, pasaporte y sus cinco paneles, evidencias y ausencias, alertas, análisis, recepción y persistencia, QR con detector simulado, menú y estados de video (incluida la carga bajo demanda).
 - **Técnicas (8):** sintaxis y estructura HTML, referencias locales y ARIA, integridad del conjunto de datos, reglas responsive del QR, contraste del foco, integridad de los recursos originales y de las historias de usuario, y cobertura de la matriz de aceptación.
+- **Sesión y reportes (10):** datos de demostración, revisiones locales, filtros, series, exportación CSV y privacidad de la sesión.
 - **Preflight:** comprueba que todo lo publicado usa rutas relativas válidas bajo un subdirectorio, sin dependencias externas.
 - **Pendiente de verificación manual:** lectores de pantalla, dispositivos físicos, cámara real y otros navegadores. Las pruebas automáticas no sustituyen esas revisiones.
 

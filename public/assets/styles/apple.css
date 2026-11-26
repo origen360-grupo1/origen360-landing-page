@@ -1,0 +1,223 @@
+/* ==========================================================================
+   Origen360 V3: capa visual inspirada en la claridad de apple.com
+   Con la paleta de Origen360: marfil, papel, verde bosque, terracota y verde noche.
+   Tipografía sans del sistema en negrita, titulares centrados y grandes, botones en
+   píldora, barra translúcida fija, tarjetas muy redondeadas y franjas verde noche.
+   No reutiliza código, imágenes ni logotipos de Apple. Para volver a la V2 basta
+   con quitar el <link> a este archivo en index.html.
+   ========================================================================== */
+
+/* Colores: los de Origen360 «Tinta y papel» (definidos en styles.css, también en modo oscuro).
+   Aquí solo se ajustan tipografía, radios, sombras y el degradado del titular. */
+:root {
+    --font-head: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --radius-control: 12px;
+    --radius-card: 22px;
+    --radius-panel: 28px;
+    --pildora: 980px;
+    --alto-cab: 56px;
+    --sobre-banda: #CFD8D1;          /* texto secundario sobre la franja verde noche: 13:1 */
+    --sombra-producto: 0 2px 6px rgba(15, 36, 27, .05), 0 32px 64px -28px rgba(15, 36, 27, .32);
+    --degradado-titulo: linear-gradient(90deg, #1B4332 0%, #2F6B57 45%, #A3441F 100%);
+}
+:root[data-theme="dark"] {
+    --sombra-producto: 0 0 0 1px #2B3A31, 0 32px 64px -28px rgba(0, 0, 0, .8);
+    --degradado-titulo: linear-gradient(90deg, #8FCBA6 0%, #E58A63 100%);
+}
+
+html { scroll-padding-top: calc(var(--alto-cab) + 12px); -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-body); letter-spacing: -.01em; }
+
+/* ---------- Tipografía: sans del sistema, negrita y ajustada ---------- */
+#contenido-principal :is(h1, h2, h3, h4, h5, h6), #dlg-sesion :is(h2, h3), .footer h2 { font-family: var(--font-head); letter-spacing: -.022em; }
+#contenido-principal :is(h1, h2), #dlg-sesion h2 { font-weight: 700; }
+#contenido-principal :is(h3, h4, h5, h6), #dlg-sesion h3 { font-weight: 600; }
+.overline { font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: lowercase; color: var(--color-accent); }
+.overline::first-letter { text-transform: uppercase; }
+.overline.overline-nombre { text-transform: none; } /* nombres propios: se respetan las mayúsculas */
+.section { padding-block: 112px; }
+.section-title { max-width: 880px; margin: 0 auto 56px; text-align: center; }
+.section-title h2 { font-size: clamp(34px, 1.4rem + 3vw, 60px); line-height: 1.05; letter-spacing: -.03em; color: var(--color-text); }
+.section-title p { max-width: 640px; margin: 18px auto 0; font-size: clamp(17px, 1rem + .4vw, 21px); line-height: 1.45; color: var(--color-muted); }
+.text-btn, .rep-ayuda summary, .rep-datos summary { color: var(--color-primary); }
+
+/* ---------- Cinta superior y barra translúcida fija ---------- */
+.demo-ribbon { background: var(--color-surface-tint); color: var(--color-text); text-align: center; font-size: 12px; padding-block: 9px; }
+.demo-ribbon span { color: var(--color-accent); letter-spacing: .04em; }
+.header { position: sticky; top: 0; z-index: 50; min-height: var(--alto-cab); padding-block: 4px; background: color-mix(in srgb, var(--color-background) 78%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent); }
+.header .brand-logo { width: 128px; }
+.header .nav a, .header .nav-alertas-mobile { font-size: 13px; font-weight: 400; color: var(--color-text); opacity: .86; text-decoration: none; }
+.header .nav a:hover, .header .nav-alertas-mobile:hover { opacity: 1; background: transparent; text-decoration: none; }
+.header .nav .sesion-btn, .header .sesion-rapido { border-radius: var(--pildora); padding: 8px 16px; font-size: 13px; min-height: 44px; }
+.header .nav .sesion-btn { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-surface); }
+:root .header .nav .sesion-btn.sesion-activa, :root[data-theme="dark"] .header .nav .sesion-btn.sesion-activa { background: transparent; color: var(--color-text); border-color: var(--color-border-control); }
+.header .menu-btn { border-radius: var(--pildora); }
+.header .nav .tema-btn { font-size: 13px; font-weight: 400; }
+@media (min-width: 1024px) {
+    .header .nav .sesion-btn { min-height: 44px; }
+}
+@media (max-width: 1023px) {
+    :root { --alto-cab: 64px; }
+    .header .sesion-rapido { min-width: 44px; }
+    .header .brand-logo { width: 116px; }
+    .header .nav a { font-size: 17px; padding-block: 12px; }
+}
+
+/* ---------- Botones en píldora ---------- */
+.primary-btn, .cta-button, .secondary-btn, .codigo-sugerido, #rep-csv, .rep-leyenda-item, .sesion-proveedor { border-radius: var(--pildora); }
+.primary-btn { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-surface); font-weight: 500; padding-inline: 22px; }
+.primary-btn:hover { background: var(--color-brand); border-color: var(--color-brand); }
+.cta-button { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); font-weight: 500; padding-inline: 22px; }
+.cta-button:hover { background: var(--color-accent-hover); }
+.secondary-btn { background: transparent; border: 1px solid var(--color-primary); color: var(--color-primary); font-weight: 500; }
+.secondary-btn:hover { background: var(--color-primary); color: var(--color-surface); }
+.origin-intro button, .origin-intro .codigo-sugerido, #busqueda-resultados button, #lote-confirmacion button { border-radius: var(--pildora); }
+.origin-intro input, .rep-campo select, .rep-tabla-herr input, .recepcion input { border-radius: var(--radius-control); border-width: 1px; }
+
+/* ---------- Hero: centrado, titular enorme y el pasaporte como «producto» ---------- */
+.origin-entry { padding: 88px 24px 112px; background-image: none; }
+.origin-hero { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0; text-align: center; }
+.origin-intro, .origin-sample { grid-column: 1; }
+.origin-intro { width: 100%; max-width: 900px; }
+.origin-eyebrow { font-size: 19px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--color-accent); margin-bottom: 14px; }
+#consulta .origin-intro h1 { max-width: none; margin-inline: auto; font-size: clamp(46px, 1.6rem + 6vw, 104px); font-weight: 700; line-height: 1.02; letter-spacing: -.045em; color: var(--color-text); }
+#consulta .origin-intro h1 em { font-style: normal; background: var(--degradado-titulo); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ink-underline { display: none; }
+.origin-lead { max-width: 620px; margin: 22px auto 0; font-size: clamp(19px, 1rem + .7vw, 26px); line-height: 1.38; color: var(--color-muted); }
+.origin-demo { display: table; margin: 20px auto 0; padding: 6px 14px; border: 0; border-radius: var(--pildora); background: var(--color-surface-tint); color: var(--color-muted); font-size: 13px; }
+.origin-intro .consulta-modos { display: inline-flex; gap: 4px; margin: 36px auto 28px; padding: 4px; border: 0; border-radius: var(--pildora); background: var(--color-surface-tint); }
+.origin-intro .consulta-modo { min-height: 44px; padding: 8px 20px; border: 0; border-radius: var(--pildora); color: var(--color-muted); font-size: 15px; font-weight: 500; }
+.origin-intro .consulta-modo[aria-pressed="true"] { background: var(--color-surface); color: var(--color-text); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); border: 0; font-weight: 600; }
+.origin-intro .consulta-entrada { max-width: 640px; margin-inline: auto; text-align: left; }
+.origin-intro input { min-height: 54px; background: var(--color-surface-tint); border-color: transparent; font-family: var(--font-body); }
+.origin-intro input:hover { border-color: var(--color-border-control); }
+.origin-intro .codigo-sugerido { padding: 8px 16px; background: var(--color-surface-tint); border: 1px solid transparent; }
+.origin-intro .codigo-sugerido:hover { border-color: var(--color-border-control); background: var(--color-surface-tint); }
+.origin-intro .consulta-qr-acceso { border-top-color: var(--color-border); }
+.origin-sample { width: min(600px, 100%); margin-top: 64px; padding: 34px 34px 28px; border: 0; border-radius: var(--radius-panel); background: var(--color-surface); box-shadow: var(--sombra-producto); text-align: left; }
+.origin-sample h2 { font-family: var(--font-head); font-weight: 700; letter-spacing: -.03em; }
+.origin-index li::before { font-family: var(--font-body); font-style: normal; font-weight: 600; color: var(--color-muted); }
+.origin-operation { max-width: 1100px; margin-inline: auto; }
+
+/* ---------- Secciones alternas: blanco, gris claro y negro ---------- */
+#problema { background: var(--color-surface-tint); border: 0; padding-block: 112px; }
+.document-journey { gap: 16px; }
+.document-journey li { padding: 28px; border: 0; border-radius: var(--radius-card); background: var(--color-surface); }
+.journey-arrow { display: none; }
+.beneficios { background: var(--color-background); }
+.benefit-feature { border: 0; border-radius: var(--radius-panel); background: var(--color-surface-tint); padding: 40px; }
+.benefit-feature h3 { font-size: 32px; }
+.como-funciona { background: var(--color-surface-tint); }
+.steps .step::after { background: var(--color-primary); }
+.step-icon span { font-family: var(--font-head); font-weight: 700; color: var(--color-primary); }
+@media (hover: hover) and (pointer: fine) {
+    .steps:hover .step-icon::before { background: var(--color-primary); border-color: var(--color-primary); }
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+    .steps .step-icon::before { background: var(--color-primary); border-color: var(--color-primary); }
+}
+
+/* Video: franja verde noche, como una sala de cine */
+.videos-section, #videos { background: var(--color-band); }
+#videos .section-title h2 { color: #FFFFFF; }
+#videos .section-title p { color: var(--sobre-banda); }
+#videos .overline { color: var(--color-gold); }
+#videos .video-card { border: 0; border-radius: var(--radius-card); background: rgba(233, 228, 214, .07); overflow: hidden; }
+#videos .video-info h3 { color: #FFFFFF; }
+#videos .video-info > p:not(.video-estado) { color: var(--sobre-banda); }
+#videos .video-numero { color: var(--color-gold); }
+#videos .video-info .video-estado { border-top-color: rgba(233, 228, 214, .2); color: var(--sobre-banda); }
+
+#para-quien { background: var(--color-background); }
+#para-quien .audience, #para-quien .audience:first-child { border: 0; border-radius: var(--radius-panel); background: var(--color-surface-tint); }
+.audience-media { border-radius: var(--radius-card); }
+
+/* Visión tecnológica: verde noche con acentos ocre */
+#tecnologia { background: var(--color-band); border: 0; padding-block: 112px; }
+#tecnologia .section-title { text-align: left; margin: 0; }
+#tecnologia .section-title p { margin-left: 0; }
+#tecnologia .overline, .tech-tag { color: var(--color-gold); }
+#tecnologia .tech-card h3 { font-family: var(--font-head); font-weight: 600; color: var(--color-footer-text); }
+.roadmap .rm-next { fill: var(--color-band); }
+
+/* Cierre: centrado y grande */
+#contacto { flex-direction: column; align-items: center; gap: 28px; padding: 120px 24px; border: 0; background: var(--color-background); text-align: center; }
+#contacto .cta-text { max-width: 760px; }
+#contacto h2 { font-size: clamp(34px, 1.4rem + 3vw, 60px); line-height: 1.05; letter-spacing: -.03em; color: var(--color-text); }
+#contacto p { margin-top: 14px; font-size: 19px; color: var(--color-muted); }
+#contacto .cta-button { align-self: center; min-height: 48px; padding: 12px 26px; font-size: 17px; }
+
+/* Pie claro, como una nota al margen */
+.footer { background: var(--color-surface-tint); color: var(--color-muted); border-top: 1px solid var(--color-border); }
+.footer p, .footer a, .footer small { color: var(--color-muted); font-size: 13px; }
+.footer .footer-links a, .footer-commercial a { font-size: 13px; color: var(--color-text); opacity: .8; }
+.footer .footer-links a:hover, .footer-commercial a:hover { opacity: 1; }
+.footer h2 { color: var(--color-text); font-size: 13px; font-weight: 600; }
+.footer :focus-visible { outline-color: var(--color-focus); box-shadow: none; }
+.footer-bottom { border-top-color: var(--color-border); }
+
+/* ---------- Consulta, pasaporte y recepción ---------- */
+#busqueda-resultados, #lote-confirmacion, #pasaporte-resultado.passport-document { border-radius: var(--radius-panel); border: 1px solid var(--color-border); box-shadow: var(--sombra-producto); }
+.passport-document .passport-identity h3 { font-family: var(--font-head); font-weight: 700; letter-spacing: -.03em; }
+.passport-document #pasaporte-navegacion { top: var(--alto-cab); }
+.passport-document .pasaporte-tab[aria-selected="true"] { border-bottom-color: var(--color-primary); }
+.tab-indicator { background: var(--color-primary); }
+.passport-document #pasaporte-paneles [tabindex], .passport-document #leyenda-evidencia { scroll-margin-top: calc(var(--alto-cab) + 120px); }
+.tour-objetivo { outline-color: var(--color-primary); scroll-margin-top: calc(var(--alto-cab) + 96px); }
+
+/* ---------- Reportes ---------- */
+.reportes { background: var(--color-surface-tint); }
+.rep-bloqueo { border: 0; border-radius: var(--radius-panel); margin-inline: auto; }
+.rep-filtros, .rep-card, .kpi, .rep-tabla-seccion { border: 0; border-radius: var(--radius-card); background: var(--color-surface); }
+.rep-card h3, .rep-tabla-seccion h3, .rep-bloqueo h3 { font-family: var(--font-head); font-weight: 600; }
+.kpi-valor, .dona-numero { font-family: var(--font-head); font-weight: 600; letter-spacing: -.03em; }
+.rep-fuente { border-radius: var(--pildora); }
+.rep-radio span { border-radius: var(--pildora); }
+.rep-fuente-tag { border-radius: var(--pildora); }
+
+/* ---------- Diálogo de sesión y recorrido ---------- */
+.sesion-dialog { border-radius: var(--radius-panel); }
+.sesion-arte { background: var(--color-band); }
+.sesion-marca { color: var(--color-gold); }
+.sesion-lema { font-family: var(--font-head); font-weight: 700; letter-spacing: -.035em; }
+.sesion-lema em { font-style: normal; background: linear-gradient(90deg, #8FCBA6, #E58A63); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sesion-opcion { border: 0; border-radius: var(--radius-card); background: var(--color-surface-tint); }
+.sesion-opcion:hover { background: color-mix(in srgb, var(--color-surface-tint) 70%, var(--color-border)); }
+.sesion-opcion-texto strong { font-family: var(--font-head); font-weight: 600; font-size: 19px; }
+.sesion-opcion-icono { background: var(--color-surface); color: var(--color-primary); }
+.sesion-atajo { border: 0; background: var(--color-surface-tint); border-radius: var(--radius-card); }
+.tour { border: 0; border-radius: var(--radius-card); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .45), 0 0 0 1px var(--color-border); }
+.tour-titulo { font-family: var(--font-head); font-weight: 700; }
+
+/* ---------- Revelado al desplazar (lo activa motion.js; sin JS todo queda visible) ---------- */
+.revelar { opacity: 0; transform: translateY(32px); }
+.revelar.visto { opacity: 1; transform: none; transition: opacity 900ms cubic-bezier(.2, .7, .2, 1), transform 900ms cubic-bezier(.2, .7, .2, 1); transition-delay: var(--rd, 0ms); }
+@media (prefers-reduced-motion: reduce) { .revelar { opacity: 1; transform: none; } }
+@media print { .revelar { opacity: 1; transform: none; } }
+
+@media (forced-colors: active) {
+    #consulta .origin-intro h1 em, .sesion-lema em { background: none; color: CanvasText; }
+}
+
+/* ---------- Adaptación ---------- */
+@media (max-width: 1023px) {
+    .section, #problema, #tecnologia { padding-block: 80px; }
+    #tecnologia .section-title { text-align: center; margin: 0 auto 32px; }
+    #tecnologia .section-title p { margin-inline: auto; }
+    .roadmap { margin-inline: auto; }
+}
+@media (max-width: 767px) {
+    .origin-entry { padding: 56px 16px 80px; }
+    .origin-sample { margin-top: 48px; padding: 26px 22px 22px; }
+    .section-title { margin-bottom: 40px; }
+    .benefit-feature { padding: 28px; }
+    #contacto { padding: 88px 20px; }
+}
+@media (max-width: 479px) {
+    .origin-intro .consulta-modos { flex-wrap: nowrap; max-width: 100%; }
+    .origin-intro .consulta-modo { padding: 8px 12px; font-size: 14px; white-space: nowrap; }
+}
+@media (max-width: 359px) {
+    .origin-intro .consulta-modos { flex-wrap: wrap; justify-content: center; border-radius: 22px; }
+}
