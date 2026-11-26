@@ -30,8 +30,6 @@ Landing page académica de **trazabilidad alimentaria por lotes**. Muestra cómo
 
 - Gaviria Huaman, Gian Franco
 - Paredes Ortega, Cristhian
-- Rojas Tutushima, Jaden Gabriel
-- Castillo Bengoa, Sebastián Alejandro
 
 Las contribuciones de cada integrante pueden consultarse en el historial de commits y en GitHub Insights.
 
