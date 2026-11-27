@@ -11,7 +11,7 @@ export const source = readProject('public/assets/scripts/main.js');
 
 export function createDemo({ script = source, markup = html, storage = new Map(), storageMode = {}, camera = {}, media = {} } = {}) {
     const elements = new Map(), hiddenFocus = [], timers = new Map(), streams = [];
-    const windowListeners = {}, documentListeners = {}, writes = [], removes = [], scrolls = [];
+    const windowListeners = {}, documentListeners = {}, writes = [], removes = [], scrolls = [], canvasDraws = [];
     let focused = null, timerId = 0;
     const visible = element => {
         for (let current = element; current; current = current.parentElement) if (current.hidden) return false;
@@ -105,7 +105,15 @@ export function createDemo({ script = source, markup = html, storage = new Map()
     const document = {
         hidden: false,
         getElementById: id => { assert(elements.has(id), 'ID inexistente: ' + id); return elements.get(id); },
-        createElement: tag => new Element(tag),
+        createElement: tag => {
+            const element = new Element(tag);
+            // Canvas simulado para el lector alternativo: devuelve los píxeles de camera.pixels o un fotograma vacío.
+            if (tag === 'canvas') element.getContext = () => ({
+                drawImage: (source, x, y, w, h) => { canvasDraws.push({ source, w, h }); },
+                getImageData: (x, y, w, h) => camera.pixels || { data: new Uint8ClampedArray(w * h * 4), width: w, height: h }
+            });
+            return element;
+        },
         querySelectorAll: selector => root.querySelectorAll(selector),
         addEventListener: (name, callback) => (documentListeners[name] ??= []).push(callback),
         get activeElement() { return focused; }
@@ -117,6 +125,8 @@ export function createDemo({ script = source, markup = html, storage = new Map()
     };
     const window = { isSecureContext: camera.secure !== false, localStorage, scrollBy: value => scrolls.push(value), addEventListener: (name, callback) => (windowListeners[name] ??= []).push(callback) };
     if (storageMode.missing) delete window.localStorage;
+    if (camera.jsqr) window.jsQR = camera.jsqr;
+    if (camera.imageBitmap) window.createImageBitmap = camera.imageBitmap;
     if (camera.detector !== false) window.BarcodeDetector = class {
         static async getSupportedFormats() { if (camera.formatsError) throw new Error('Formatos no disponibles'); return camera.formats || ['qr_code']; }
         async detect() { if (camera.detectError) throw new Error('Imagen no legible'); return camera.detected === undefined ? [] : [{ rawValue: camera.detected }]; }
@@ -147,7 +157,7 @@ export function createDemo({ script = source, markup = html, storage = new Map()
         await flush(); return value;
     };
     return {
-        elements, context, api, visible, hiddenFocus, storage, storageMode, writes, removes, streams, scrolls, emit, flush,
+        elements, context, api, visible, hiddenFocus, storage, storageMode, writes, removes, streams, scrolls, canvasDraws, emit, flush,
         get focus() { return focused; },
         text: id => elements.get(id).textContent,
         async windowEvent(name, data = {}) { for (const callback of windowListeners[name] || []) await callback(data); },

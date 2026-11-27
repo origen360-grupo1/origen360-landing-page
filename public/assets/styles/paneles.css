@@ -377,3 +377,8 @@ html[lang="en"] .recepcion-registro.registrada::after { content: "Simulated\A in
     html .header .brand-logo { width: clamp(96px, calc(100vw - 220px), 116px); }
 }
 @media (prefers-reduced-motion: reduce) { .header .lang-option { transition: none; } }
+
+/* ---------- v3.1.0: lectura de QR desde una imagen ---------- */
+.escaner-imagen { position: relative; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.escaner-imagen:focus-within { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+@media (max-width: 479px) { .escaner-acciones > * { flex: 1 1 100%; } }

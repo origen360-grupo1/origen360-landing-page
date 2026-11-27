@@ -2068,7 +2068,9 @@ window.addEventListener('storage', function (evento) {
     }
 });
 
-// Lector nativo: no hay bibliotecas, reconocimiento simulado ni envío de imágenes.
+// Lector QR: BarcodeDetector nativo cuando el navegador lo admite y, si no, jsQR (copia local en
+// assets/vendor/jsqr) sobre un canvas. Cada fotograma o imagen se procesa en este navegador:
+// no hay reconocimiento simulado ni envío de imágenes a servidores.
 const escaner = document.getElementById('escaner-lote');
 const camaraQr = document.getElementById('camara-qr');
 const activarCamaraBtn = document.getElementById('activar-camara');
@@ -2109,11 +2111,68 @@ function estadoEscaner(texto, error = false, permitirIntento = true) {
         permitirIntento ? 'Activar cámara' : 'Preparando…';
 }
 
+let lienzoQr = null;
+
+function lectorAlternativoDisponible() {
+    return typeof window.jsQR === 'function';
+}
+
+// jsQR recibe los píxeles de un canvas local. La imagen se reduce a 800 px como máximo para leer rápido en móviles.
+function leerQrConJsQr(fuente, ancho, alto, inversion = 'dontInvert') {
+    if (!ancho || !alto) return null;
+    if (!lienzoQr) {
+        const canvas = document.createElement('canvas');
+        const contexto = typeof canvas.getContext === 'function' ? canvas.getContext('2d', { willReadFrequently: true }) : null;
+        if (!contexto) return null;
+        lienzoQr = { canvas: canvas, contexto: contexto };
+    }
+    const escala = Math.min(1, 800 / Math.max(ancho, alto));
+    const w = Math.max(1, Math.round(ancho * escala));
+    const h = Math.max(1, Math.round(alto * escala));
+    lienzoQr.canvas.width = w;
+    lienzoQr.canvas.height = h;
+    lienzoQr.contexto.drawImage(fuente, 0, 0, w, h);
+    const imagen = lienzoQr.contexto.getImageData(0, 0, w, h);
+    const resultado = window.jsQR(imagen.data, imagen.width, imagen.height, { inversionAttempts: inversion });
+    return resultado && typeof resultado.data === 'string' ? resultado.data : null;
+}
+
+function lectorAlternativo() {
+    return {
+        tipo: 'alternativo',
+        detect: async function (fuente, ancho, alto) { return leerQrConJsQr(fuente, ancho, alto); }
+    };
+}
+
+function lectorNativo(detector) {
+    return {
+        tipo: 'nativo',
+        detect: async function (fuente) {
+            const codigos = await detector.detect(fuente);
+            return codigos.length ? codigos[0].rawValue : null;
+        }
+    };
+}
+
 async function crearDetectorQr() {
     if (!window.isSecureContext) throw new Error('Abre la página mediante HTTPS o un origen local seguro para usar la cámara. Puedes ingresar el código manualmente.');
     if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
         throw new Error('Este navegador no ofrece acceso a cámara. Utiliza Ingresar código.');
     }
+    return crearLectorQr();
+}
+
+// Prefiere el lector nativo; si el navegador no lo ofrece (por ejemplo, Safari en iOS), usa jsQR.
+async function crearLectorQr() {
+    try {
+        return lectorNativo(await crearLectorNativo());
+    } catch (error) {
+        if (lectorAlternativoDisponible()) return lectorAlternativo();
+        throw error;
+    }
+}
+
+async function crearLectorNativo() {
     if (typeof window.BarcodeDetector !== 'function' || typeof window.BarcodeDetector.getSupportedFormats !== 'function') {
         throw new Error('Este navegador no permite reconocer QR de forma nativa. Puedes consultar el lote con Ingresar código.');
     }
@@ -2149,9 +2208,10 @@ async function abrirEscaner(destino = 'consulta') {
     const sesion = sesionEscaner;
     estadoEscaner('Comprobando compatibilidad del navegador…', false, false);
     try {
-        await crearDetectorQr();
+        const lector = await crearDetectorQr();
         if (sesion !== sesionEscaner || !escaner.open) return;
-        estadoEscaner('Lector QR nativo disponible. Pulsa Activar cámara y permite su uso. También puedes ingresar el código.');
+        estadoEscaner(lector.tipo === 'nativo' ? 'Lector QR nativo disponible. Pulsa Activar cámara y permite su uso. También puedes ingresar el código.' :
+            'Lector QR disponible en este navegador. Pulsa Activar cámara y permite su uso. También puedes leer una imagen o ingresar el código.');
     } catch (error) {
         if (sesion !== sesionEscaner || !escaner.open) return;
         estadoEscaner(error.message || 'No pudimos comprobar el lector QR. Utiliza Ingresar código.', true, false);
@@ -2202,10 +2262,10 @@ async function analizarFotograma(sesion) {
     if (sesion !== sesionEscaner || !escaner.open) return;
     try {
         if (camaraQr.readyState >= 2) {
-            const codigos = await detectorQr.detect(camaraQr);
+            const valor = await detectorQr.detect(camaraQr, camaraQr.videoWidth, camaraQr.videoHeight);
             if (sesion !== sesionEscaner || !escaner.open) return;
-            if (codigos.length) {
-                procesarQrReconocido(codigos[0].rawValue);
+            if (valor) {
+                procesarQrReconocido(valor);
                 return;
             }
         }
@@ -2281,6 +2341,54 @@ function ingresarCodigoDesdeEscaner() {
 }
 
 document.getElementById('ingresar-codigo').addEventListener('click', ingresarCodigoDesdeEscaner);
+
+// Lectura desde una imagen de la galería o una captura: se decodifica aquí, sin subirla a ningún servidor.
+function cargarImagenQr(archivo) {
+    if (typeof window.createImageBitmap === 'function') return window.createImageBitmap(archivo);
+    return new Promise(function (resolver, rechazar) {
+        const url = URL.createObjectURL(archivo);
+        const imagen = new Image();
+        imagen.onload = function () { URL.revokeObjectURL(url); resolver(imagen); };
+        imagen.onerror = function () { URL.revokeObjectURL(url); rechazar(new Error('Imagen no legible')); };
+        imagen.src = url;
+    });
+}
+
+async function leerQrDesdeImagen(archivo) {
+    if (!archivo || !escaner.open) return;
+    detenerEscaneo();
+    const sesion = sesionEscaner;
+    if (!/^image\//.test(archivo.type || '')) {
+        estadoEscaner('El archivo elegido no es una imagen. Elige una foto o captura del QR, o ingresa el código.', true);
+        return;
+    }
+    estadoEscaner('Leyendo el QR de la imagen…', false, false);
+    let imagen = null;
+    try {
+        imagen = await cargarImagenQr(archivo);
+        const ancho = imagen.naturalWidth || imagen.width, alto = imagen.naturalHeight || imagen.height;
+        let valor = null;
+        try { valor = await lectorNativo(await crearLectorNativo()).detect(imagen); } catch (error) { valor = null; }
+        if (!valor && lectorAlternativoDisponible()) valor = leerQrConJsQr(imagen, ancho, alto, 'attemptBoth');
+        if (sesion !== sesionEscaner || !escaner.open) return;
+        if (!valor) {
+            estadoEscaner('No encontramos un QR legible en la imagen. Prueba con una foto más nítida o ingresa el código.', true);
+            return;
+        }
+        procesarQrReconocido(valor);
+    } catch (error) {
+        if (sesion !== sesionEscaner || !escaner.open) return;
+        estadoEscaner('No pudimos abrir la imagen. Prueba con otra o ingresa el código.', true);
+    } finally {
+        if (imagen && typeof imagen.close === 'function') imagen.close();
+    }
+}
+
+document.getElementById('imagen-qr').addEventListener('change', function () {
+    const archivo = this.files && this.files[0];
+    this.value = '';
+    leerQrDesdeImagen(archivo);
+});
 escaner.addEventListener('cancel', detenerEscaneo);
 escaner.addEventListener('close', detenerEscaneo);
 camaraQr.addEventListener('error', function () {

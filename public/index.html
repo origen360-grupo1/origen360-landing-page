@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="assets/styles/apple.css">
     <script src="assets/scripts/i18n-dictionary.js" defer></script>
     <script src="assets/scripts/i18n.js" defer></script>
+    <script src="assets/vendor/jsqr/jsQR.js" defer></script>
     <script src="assets/scripts/main.js" defer></script>
     <script src="assets/scripts/motion.js" defer></script>
     <script src="assets/scripts/theme.js" defer></script>
@@ -178,7 +179,7 @@
                                 <label for="recepcion-codigo">Código del lote</label><p id="recepcion-codigo-ayuda" class="form-help">Ingresa O360-DEMO-001 (Palta Hass) u O360-DEMO-002 (Café en grano). Empieza con la letra O, no con el número 0.</p>
                                 <div class="form-row"><input id="recepcion-codigo" name="recepcion-codigo" type="search" maxlength="20" autocomplete="off" spellcheck="false" required placeholder="O360-DEMO-001" aria-describedby="recepcion-codigo-ayuda recepcion-mensaje"><button class="primary-btn" type="submit">Identificar lote</button></div>
                             </form>
-                            <aside class="consulta-qr-acceso" aria-labelledby="recepcion-qr-titulo"><h4 id="recepcion-qr-titulo">Identificación con cámara</h4><p>Usa el lector QR nativo cuando sea compatible. El ingreso manual siempre está disponible.</p><button id="recepcion-escanear" class="secondary-btn" type="button" aria-haspopup="dialog" aria-controls="escaner-lote">Escanear QR</button></aside>
+                            <aside class="consulta-qr-acceso" aria-labelledby="recepcion-qr-titulo"><h4 id="recepcion-qr-titulo">Identificación con cámara</h4><p>Usa la cámara o una imagen del QR. El ingreso manual siempre está disponible.</p><button id="recepcion-escanear" class="secondary-btn" type="button" aria-haspopup="dialog" aria-controls="escaner-lote">Escanear QR</button></aside>
                         </div>
                     </section>
                     <section id="recepcion-revisar" class="recepcion-panel" aria-labelledby="recepcion-revisar-titulo" tabindex="-1" hidden>
@@ -491,8 +492,9 @@
                 <div class="escaner-acciones">
                     <button id="activar-camara" class="primary-btn" type="button" disabled>Activar cámara</button>
                     <button id="ingresar-codigo" class="secondary-btn" type="button">Ingresar código</button>
+                    <label class="secondary-btn escaner-imagen"><input id="imagen-qr" class="sr-only" type="file" accept="image/*"><span>Leer QR desde imagen</span></label>
                 </div>
-                <p class="consulta-limitacion">Lectura nativa del navegador. No se simulan reconocimientos ni se envían imágenes a servidores.</p>
+                <p class="consulta-limitacion">La lectura se hace en tu navegador, con su lector nativo o con jsQR. No se simulan reconocimientos ni se envían imágenes a servidores.</p>
             </dialog>
         </section>
 

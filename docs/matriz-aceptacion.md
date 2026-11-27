@@ -13,7 +13,7 @@ Fuente literal: [Origen360_Requisitos_Codex_AV2.md](../Origen360_Requisitos_Code
 
 ## Resultado reproducible
 
-Resultado actual de `tests/run.mjs` (v3.0.0): **63/63 pruebas satisfactorias**, sin omisiones (36 funcionales con DOM/APIs simulados, 8 técnicas, 10 de sesión/reportes y 9 de TB2 V3: idioma, discrepancias, laboratorio, motivos de alerta y videos). Las especificaciones Gherkin de `acceptance-tests/` (50 archivos, 145 escenarios) documentan estos criterios y no se ejecutan automáticamente. Una ejecución anterior de esta matriz, con 27 funcionales y 8 técnicas, dio 35/35. Las pruebas automáticas no incluyen navegador, cámara, recarga, lector ni decodificación reales; esos resultados siguen pendientes.
+Resultado actual de `tests/run.mjs` (v3.1.0): **73/73 pruebas satisfactorias**, sin omisiones (36 funcionales con DOM/APIs simulados, 8 técnicas, 10 de sesión/reportes, 9 de TB2 V3 y 10 del escáner QR). Las pruebas Q01–Q10 apoyan US01, US02, US03 y US32: lector nativo y jsQR, decodificación real de los QR de demostración, errores, permisos, liberación de la cámara y lectura desde imagen. La lectura con la cámara de un celular real sigue pendiente de comprobación manual. Las especificaciones Gherkin de `acceptance-tests/` (50 archivos, 145 escenarios) documentan estos criterios y no se ejecutan automáticamente. Una ejecución anterior de esta matriz, con 27 funcionales y 8 técnicas, dio 35/35. Las pruebas automáticas no incluyen navegador, cámara, recarga, lector ni decodificación reales; esos resultados siguen pendientes.
 
 ## Criterios
 
