@@ -24,7 +24,7 @@ Landing page académica de **trazabilidad alimentaria por lotes**. Muestra cómo
 
 - **Universidad:** Universidad Peruana de Ciencias Aplicadas (UPC).
 - **Curso:** IHC y Tecnologías Móviles (1ASI0385) · **NRC:** 16734 · **Ciclo:** 202620 · **Grupo:** 1.
-- **Entrega:** TB2 · Landing Page V3 (versión `v3.0.0`).
+- **Entrega:** TB2 · Landing Page V3 (versión `v3.1.0`: escáner QR para celulares).
 - **Organización de GitHub:** [origen360-grupo1](https://github.com/origen360-grupo1).
 
 **Integrantes**
@@ -48,7 +48,11 @@ Las contribuciones de cada integrante pueden consultarse en el historial de comm
 ## 4. Funcionalidades
 
 - **Consulta de lotes** por código o nombre de producto, con ejemplos directos y confirmación del lote antes de abrir su pasaporte.
-- **Escaneo de QR** con la cámara cuando el navegador lo permite, con ingreso manual del código como alternativa.
+- **Escaneo de QR (v3.1.0)** con la cámara trasera del celular. Usa `BarcodeDetector` cuando el navegador lo ofrece (Chrome en Android) y, si no, jsQR 1.4.0 en local sobre un `canvas` (Safari en iOS). También lee un QR desde una imagen de la galería y mantiene el ingreso manual del código.
+  - Las imágenes se procesan en el navegador y no se envían a ningún servidor.
+  - La cámara se apaga al reconocer un código, al cerrar el escáner o al salir de la página.
+  - Solo se aceptan identificadores `O360-DEMO-ddd`: no se abren URLs leídas en un QR.
+- **QR de demostración:** `docs/qr/` contiene `QR-Palta-Hass.png` (`O360-DEMO-001`), `QR-Cafe-Arabica.png` (`O360-DEMO-002`) y el PDF imprimible `Origen360_QR_Demostracion.pdf`. Se generan con `node scripts/generate-demo-qr.mjs`, que usa el mismo codificador del sitio (`qr.js`).
 - **Pasaporte digital** de cinco paneles: origen, trazabilidad, evidencias, alertas y análisis preventivo.
 - **Trazabilidad** por etapas del recorrido, con fecha, fuente y nivel de cada evento.
 - **Alertas de demostración** con fuente y alcance.
@@ -92,7 +96,8 @@ La sección «Nuestra visión tecnológica» describe capacidades futuras (Big D
 - `public/assets/scripts/main.js`: datos de demostración, búsqueda y confirmación, pasaporte y sus paneles, recepción, escaneo QR y estados de los videos.
 - Scripts complementarios: `motion.js`, `theme.js`, `qr.js`, `tour.js`, `reportes-datos.js`, `sesion.js` y `reportes.js`.
 - Internacionalización: `i18n-dictionary.js` (traducciones centralizadas, texto fuente en español → inglés) e `i18n.js` (motor: selector, `lang`, preferencia y seguimiento del contenido dinámico con `MutationObserver`). Se cargan antes de `main.js`.
-- Videos About: `video-config.js` (única fuente de los IDs de YouTube) y `about-videos.js` (fachada del reproductor). Estilos complementarios: `paneles.css` y `apple.css`.
+- Videos About: `video-config.js` (única fuente de los IDs de YouTube) y `about-videos.js` (fachada del reproductor).
+- Dependencia de terceros: `public/assets/vendor/jsqr/jsQR.js` (jsQR 1.4.0, Apache-2.0, con su `LICENSE.txt`). Origen, versión y huellas en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Estilos complementarios: `paneles.css` y `apple.css`.
 - Sin backend: los datos son un conjunto fijo dentro de `main.js` y las revisiones de recepción se guardan en `localStorage` del navegador.
 
 ## 6. Estructura del proyecto
@@ -121,17 +126,20 @@ origen360-landing-page/
 │       │   └── styles.css, paneles.css, apple.css
 │       └── videos/
 ├── scripts/
-│   └── check-pages.mjs
+│   ├── check-pages.mjs
+│   └── generate-demo-qr.mjs
 ├── tests/
 │   ├── helpers/
 │   ├── functional.test.mjs
 │   ├── technical.test.mjs
 │   ├── sesion-reportes.test.mjs
 │   ├── tb2-v3.test.mjs
+│   ├── qr-scanner.test.mjs
 │   └── run.mjs
 ├── .gitattributes
 ├── .gitignore
 ├── CHANGELOG.md
+├── THIRD_PARTY_NOTICES.md
 ├── Origen360_Requisitos_Codex_AV2.md
 └── README.md
 ```
@@ -155,7 +163,7 @@ Solo `public/` se publica en GitHub Pages. `Origen360_Requisitos_Codex_AV2.md` c
 Requieren Node.js 20 o superior:
 
 ```bash
-node tests/run.mjs            # 63 pruebas: 36 funcionales, 8 técnicas, 10 de sesión/reportes y 9 de TB2 V3
+node tests/run.mjs            # 73 pruebas: 36 funcionales, 8 técnicas, 10 de sesión/reportes, 9 de TB2 V3 y 10 del escáner QR
 node scripts/check-pages.mjs  # preflight de publicación en GitHub Pages
 ```
 
@@ -163,6 +171,16 @@ node scripts/check-pages.mjs  # preflight de publicación en GitHub Pages
 - **Técnicas (8):** sintaxis y estructura HTML, referencias locales y ARIA, integridad del conjunto de datos, reglas responsive del QR, contraste del foco, integridad de los recursos originales y de las historias de usuario, y cobertura de la matriz de aceptación.
 - **Sesión y reportes (10):** datos de demostración, revisiones locales, filtros, series, exportación CSV y privacidad de la sesión.
 - **TB2 V3 (9):** traducción exacta y de mensajes compuestos, idioma inicial y preferencia persistente, cobertura de traducción del HTML, selector accesible, sugerencia de la letra O, discrepancias, resultados de laboratorio, motivos de alerta e integración de videos.
+- **Escáner QR (10):**
+  - Lector nativo y lector jsQR.
+  - Decodificación real de los dos PNG de demostración con jsQR, en consulta y en recepción.
+  - Código inválido, URL y lote inexistente.
+  - Permiso denegado y cámara ausente.
+  - Liberación de la cámara.
+  - Lectura desde imagen.
+  - Traducción de los mensajes nuevos.
+  - Integridad de jsQR.
+  - IDs de ambos videos About.
 - **Especificaciones Gherkin:** `acceptance-tests/` contiene 50 archivos `.feature` y 145 escenarios en español. Documentan los criterios; no se ejecutan automáticamente.
 - **Preflight:** comprueba que todo lo publicado usa rutas relativas válidas bajo un subdirectorio, sin dependencias externas.
 - **Pendiente de verificación manual:** lectores de pantalla, dispositivos físicos, cámara real y otros navegadores. Las pruebas automáticas no sustituyen esas revisiones.
@@ -171,7 +189,8 @@ node scripts/check-pages.mjs  # preflight de publicación en GitHub Pages
 
 - Datos y registros **ficticios**; no hay verificaciones sanitarias oficiales ni certificaciones.
 - Sin backend, base de datos ni sincronización.
-- El escaneo de QR depende de `getUserMedia`, `BarcodeDetector` y un contexto seguro (HTTPS o `localhost`); si no están disponibles, se puede escribir el código.
+- La cámara necesita `getUserMedia`, permiso del usuario y un contexto seguro (HTTPS o `localhost`). Si falta alguno, se puede leer una imagen o escribir el código.
+- Las pruebas automáticas simulan la cámara. La lectura con la cámara real de un celular debe comprobarse a mano en Chrome Android y Safari iOS.
 - Los videos son ilustrativos: muestran actividades agrícolas generales y no documentan los lotes de ejemplo. Pesan en conjunto unos 62 MB.
 - Las funcionalidades de «visión tecnológica» son propuestas futuras.
 - **Traducción:** el texto fuente está en español y el inglés se aplica en el navegador. El archivo CSV de reportes conserva encabezados y valores en español. Un texto nuevo sin entrada en `i18n-dictionary.js` se muestra en español.
@@ -183,7 +202,11 @@ node scripts/check-pages.mjs  # preflight de publicación en GitHub Pages
 - **Portadas de los videos:** son fotogramas de los propios clips.
 - **Video About-The-Product:** publicado en YouTube (`6W1tjjV5K4M`, canal de Cristhian Paredes Ortega). Título y canal verificados el 26/11/2026; su contenido se revisa manualmente.
 - **Imágenes de las tarjetas «Comerciantes» y «Consumidores»:** imágenes conceptuales **generadas con IA**; no representan lotes, productores ni personas reales. La página lo indica junto a cada una.
-- **Herramientas de IA:** se utilizaron asistentes de IA como apoyo en partes del desarrollo, las pruebas y la documentación. Los commits correspondientes lo indican con `Co-Authored-By`.
+- **Herramientas de IA:** el equipo usó asistentes de IA (Claude Code y ChatGPT) como apoyo en partes del desarrollo, las pruebas y la documentación. Cada cambio lo revisó, aprobó y publicó el equipo.
+- **Política de atribución:**
+  - Hasta la versión 3.0.0, algunos commits llevan la línea `Co-Authored-By` del asistente. Se conservan sin modificar: el historial no se reescribe.
+  - Desde la versión 3.1.0, los commits quedan a nombre de su autor humano, sin esa línea automática.
+  - Cuando la asistencia de IA es relevante, se documenta en este README, en el CHANGELOG o en el cuerpo del commit.
 
 ## 11. Flujo de trabajo y despliegue
 

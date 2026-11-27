@@ -2,6 +2,27 @@
 
 Todos los cambios relevantes de la landing page de Origen360 Perú. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
+## [3.1.0] - 2026-11-27
+
+Mejora del escáner QR para celulares. Versión menor: añade funciones sin cambiar las existentes.
+
+### Añadido
+
+- Lector QR alternativo con jsQR 1.4.0 (Apache-2.0), guardado en `public/assets/vendor/jsqr/` con su licencia, para navegadores sin `BarcodeDetector` (por ejemplo, Safari en iOS).
+  - Analiza los fotogramas de la cámara trasera en un `canvas` local, reducidos a 800 px como máximo.
+- Botón «Leer QR desde imagen» para elegir una foto o captura de la galería.
+- QR de demostración en `docs/qr/` (PNG para `O360-DEMO-001` y `O360-DEMO-002`, y PDF imprimible), generados por `scripts/generate-demo-qr.mjs`.
+- `THIRD_PARTY_NOTICES.md` con origen, versión, licencia y huellas de jsQR.
+- Diez pruebas del escáner (`tests/qr-scanner.test.mjs`); en total, 73.
+
+### Cambiado
+
+- El escáner prefiere el lector nativo y usa jsQR solo si aquel no está disponible.
+- Sin cambios en lo anterior: validación del formato, rechazo de lotes inexistentes y de URLs, apagado de la cámara y continuación al flujo de consulta o recepción.
+- Textos nuevos del escáner traducidos en el sistema EN/ES.
+- El preflight de Pages admite archivos `.txt` (licencia de jsQR).
+- README sección 10: política de atribución y asistencia de IA.
+
 ## [3.0.0] - 2026-11-27
 
 Entrega TB2 · Landing Page V3. Versión mayor porque el idioma inicial de la interfaz pasa a ser el inglés.
