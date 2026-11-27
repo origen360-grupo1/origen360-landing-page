@@ -29,6 +29,6 @@ Entrega TB2 · Landing Page V3. Versión mayor porque el idioma inicial de la in
 - Video About-The-Team: aún no grabado ni publicado.
 - El CSV de reportes conserva encabezados y valores en español.
 
-## [2.0.0] - 2026
+## [2.0.0] - 2026-11-26
 
 Landing Page V2 publicada en `main` (commit `54cbced`): rediseño, sesión de demostración por rol, reportes y analítica.
