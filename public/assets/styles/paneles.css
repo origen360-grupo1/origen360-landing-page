@@ -370,6 +370,10 @@ html[lang="en"] .recepcion-registro.registrada::after { content: "Simulated\A in
 }
 @media (max-width: 479px) {
     .header .lang-switch { padding: 2px; }
-    .header .lang-option { min-width: 40px; padding: 0 6px; font-size: 12px; }
+    .header .lang-option { min-width: 40px; min-height: 40px; padding: 0 6px; font-size: 12px; }
+    /* Narrow phones: only the language you can switch to is shown, so the header keeps one row. */
+    .header .lang-option[aria-pressed="true"] { display: none; }
+    html .header { column-gap: 6px; }
+    html .header .brand-logo { width: clamp(96px, calc(100vw - 220px), 116px); }
 }
 @media (prefers-reduced-motion: reduce) { .header .lang-option { transition: none; } }

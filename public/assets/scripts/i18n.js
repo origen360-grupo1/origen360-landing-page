@@ -188,7 +188,14 @@
     }
 
     Array.prototype.forEach.call(d.querySelectorAll('[data-lang-option]'), function (btn) {
-        btn.addEventListener('click', function () { setLanguage(btn.getAttribute('data-lang-option')); });
+        btn.addEventListener('click', function () {
+            setLanguage(btn.getAttribute('data-lang-option'));
+            // On narrow phones only the other language is shown: keep keyboard focus on the visible option.
+            if (!btn.getClientRects().length) {
+                var other = d.querySelector('[data-lang-option][aria-pressed="false"]');
+                if (other) other.focus();
+            }
+        });
     });
 
     root.Origen360I18n = {
