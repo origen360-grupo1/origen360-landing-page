@@ -164,6 +164,6 @@ test('N10 — HTML: navegación, formulario accesible y sección de reportes pre
     assert.equal(demo.elements.get('sesion-btn').getAttribute('aria-controls'), 'dlg-sesion');
     assert.equal(demo.elements.get('sesion-rapido').getAttribute('aria-controls'), 'dlg-sesion');
     assert.equal(demo.elements.get('sesion-rapido').getAttribute('aria-label'), 'Iniciar sesión');
-    assert.equal((html.match(/<script src="assets\/scripts\//g) || []).length, 8);
+    assert.equal((html.match(/<script src="assets\/scripts\//g) || []).length, 12);
     for (const m of html.matchAll(/<script src="(assets\/scripts\/[^"]+)"/g)) assert(existsSync(path.join(projectRoot, 'public', m[1])), m[1]);
 });

@@ -33,6 +33,8 @@
     function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
     function num(n) { return String(Math.round(n * 10) / 10).replace('.', ','); }
     function fecha(iso) { if (!iso) return '—'; var p = iso.slice(0, 10).split('-'); return +p[2] + ' ' + MESES_CORTOS[+p[1] - 1] + ' ' + p[0]; }
+    // i18n: chart labels are split into lines, so they are translated before splitting.
+    function traducir(s) { return raiz.Origen360I18n ? raiz.Origen360I18n.t(s) : s; }
     function pct(v, total) { return total ? Math.round(v / total * 100) : 0; }
     function marcas(n) { return n === 1 ? '1 lote' : n + ' lotes'; }
 
@@ -144,7 +146,7 @@
                 s += '<rect class="marca barra ser-' + se.clave + '" x="' + (x + 1).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(2, bw - 2).toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2" style="--d:' + (i * 45 + j * 70) + 'ms" data-tip="' + esc(p.producto + ' · ' + se.etiqueta + ': ' + p[se.clave]) + '"/>';
                 if (bw >= 12) s += '<text class="valor" x="' + (x + bw / 2).toFixed(1) + '" y="' + (y - 4).toFixed(1) + '" text-anchor="middle">' + p[se.clave] + '</text>';
             });
-            lineasEtiqueta(p.producto, Math.max(7, Math.floor(gw / 6.2))).forEach(function (l, k) {
+            lineasEtiqueta(traducir(p.producto), Math.max(7, Math.floor(gw / 6.2))).forEach(function (l, k) {
                 s += '<text class="eje" x="' + (m.l + gw * i + gw / 2).toFixed(1) + '" y="' + (m.t + ih + 16 + k * 12) + '" text-anchor="middle">' + esc(l) + '</text>';
             });
         });
@@ -448,6 +450,7 @@
         if (e.target.closest && e.target.closest('#recepcion-guardar')) raiz.setTimeout(function () { if (!el('rep-panel').hidden) render(); }, 60);
     }, true);
     raiz.addEventListener('storage', function () { if (!el('rep-panel').hidden) render(); });
+    if (raiz.Origen360I18n) raiz.Origen360I18n.onChange(function () { if (!el('rep-panel').hidden) render(); });
 
     /* Los gráficos se animan al entrar en pantalla. Sin IntersectionObserver quedan dibujados de inicio. */
     if ('IntersectionObserver' in raiz) {

@@ -2,6 +2,7 @@
 import './functional.test.mjs';
 import './technical.test.mjs';
 import './sesion-reportes.test.mjs';
+import './tb2-v3.test.mjs';
 import { runTests } from './helpers/test-runner.mjs';
 
 export const result = await runTests();

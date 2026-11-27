@@ -5,17 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light">
     <script>try{var t=localStorage.getItem('origen360.tema');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+    <script>(function(h){var l='en';try{var g=localStorage.getItem('origen360.idioma');if(g==='es'||g==='en')l=g}catch(e){}h.lang=l;if(l!=='es'){h.classList.add('i18n-pending');setTimeout(function(){h.classList.remove('i18n-pending')},2500)}})(document.documentElement)</script>
     <meta name="description" content="Origen360 Perú: conoce el origen, recorrido y evidencia disponible de los lotes agrícolas mediante un pasaporte digital.">
     <title>Origen360 Perú | Trazabilidad agrícola</title>
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="assets/styles/styles.css">
     <link rel="stylesheet" href="assets/styles/paneles.css">
     <link rel="stylesheet" href="assets/styles/apple.css">
+    <script src="assets/scripts/i18n-dictionary.js" defer></script>
+    <script src="assets/scripts/i18n.js" defer></script>
     <script src="assets/scripts/main.js" defer></script>
     <script src="assets/scripts/motion.js" defer></script>
     <script src="assets/scripts/theme.js" defer></script>
     <script src="assets/scripts/qr.js" defer></script>
     <script src="assets/scripts/tour.js" defer></script>
+    <script src="assets/scripts/video-config.js" defer></script>
+    <script src="assets/scripts/about-videos.js" defer></script>
     <script src="assets/scripts/reportes-datos.js" defer></script>
     <script src="assets/scripts/sesion.js" defer></script>
     <script src="assets/scripts/reportes.js" defer></script>
@@ -31,7 +36,7 @@
             </a>
         </div>
         <a class="nav-alertas-mobile acceso-alertas" href="#consulta">Alertas</a>
-        <button id="sesion-rapido" class="sesion-rapido" type="button" aria-haspopup="dialog" aria-controls="dlg-sesion" aria-label="Iniciar sesión" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg><span class="sesion-rapido-txt">Iniciar sesión</span></button>
+        <button id="sesion-rapido" class="sesion-rapido" type="button" aria-haspopup="dialog" aria-controls="dlg-sesion" aria-label="Iniciar sesión" title="Iniciar sesión" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg><span class="sesion-rapido-txt">Iniciar sesión</span></button>
         <button class="menu-btn" id="menu-btn" type="button" aria-controls="menu-principal" aria-expanded="false" aria-label="Mostrar menú" hidden>Menú</button>
         <nav class="nav" id="menu-principal" aria-label="Navegación principal">
             <a id="nav-consulta" class="acceso-consulta" href="#consulta">Consultar lote</a>
@@ -41,8 +46,13 @@
             <a href="#videos">Videos</a>
             <a href="#reportes">Reportes</a>
             <button id="sesion-btn" class="sesion-btn" type="button" aria-haspopup="dialog" aria-controls="dlg-sesion" hidden>Iniciar sesión</button>
-            <button id="tema-btn" class="tema-btn" type="button" aria-pressed="false" hidden><svg class="i-luna" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg><svg class="i-sol" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Modo oscuro</span></button>
+            <button id="tema-btn" class="tema-btn" type="button" aria-pressed="false" title="Modo oscuro" hidden><svg class="i-luna" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg><svg class="i-sol" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Modo oscuro</span></button>
         </nav>
+        <div class="lang-switch" role="group" aria-label="Language / Idioma" data-i18n-skip>
+            <button type="button" class="lang-option" data-lang-option="en" lang="en" aria-pressed="true" title="English"><span aria-hidden="true">EN</span><span class="sr-only">English</span></button>
+            <button type="button" class="lang-option" data-lang-option="es" lang="es" aria-pressed="false" title="Español"><span aria-hidden="true">ES</span><span class="sr-only">Español</span></button>
+        </div>
+        <p id="idioma-estado" class="sr-only" role="status" aria-live="polite" data-i18n-skip></p>
     </header>
 
     <main id="contenido-principal" tabindex="-1">
@@ -67,7 +77,7 @@
                     <div class="consulta-entrada" id="consulta-acceso">
                     <form id="consulta-form" class="demo-form consulta-buscador" novalidate>
                         <label for="codigo-lote" id="consulta-label">Producto o código de lote</label>
-                        <p id="codigo-ayuda" class="form-help">Prueba con Palta Hass, Café u O360-DEMO-001.</p>
+                        <p id="codigo-ayuda" class="form-help">Prueba con Palta Hass, Café u O360-DEMO-001. El código empieza con la letra O, no con el número 0.</p>
                         <div class="form-row">
                             <input id="codigo-lote" name="codigo-lote" type="search" maxlength="80" autocomplete="off" spellcheck="false" aria-describedby="codigo-ayuda resultado-consulta" placeholder="Escribe un producto o código" required>
                             <button class="primary-btn" type="submit">Buscar lote <span aria-hidden="true">→</span></button>
@@ -165,7 +175,7 @@
                         <h4 id="recepcion-identificar-titulo">Identifica el lote recibido</h4>
                         <div class="consulta-entrada">
                             <form id="recepcion-form" class="demo-form consulta-buscador" novalidate>
-                                <label for="recepcion-codigo">Código del lote</label><p id="recepcion-codigo-ayuda" class="form-help">Ingresa O360-DEMO-001 (Palta Hass) u O360-DEMO-002 (Café en grano).</p>
+                                <label for="recepcion-codigo">Código del lote</label><p id="recepcion-codigo-ayuda" class="form-help">Ingresa O360-DEMO-001 (Palta Hass) u O360-DEMO-002 (Café en grano). Empieza con la letra O, no con el número 0.</p>
                                 <div class="form-row"><input id="recepcion-codigo" name="recepcion-codigo" type="search" maxlength="20" autocomplete="off" spellcheck="false" required placeholder="O360-DEMO-001" aria-describedby="recepcion-codigo-ayuda recepcion-mensaje"><button class="primary-btn" type="submit">Identificar lote</button></div>
                             </form>
                             <aside class="consulta-qr-acceso" aria-labelledby="recepcion-qr-titulo"><h4 id="recepcion-qr-titulo">Identificación con cámara</h4><p>Usa el lector QR nativo cuando sea compatible. El ingreso manual siempre está disponible.</p><button id="recepcion-escanear" class="secondary-btn" type="button" aria-haspopup="dialog" aria-controls="escaner-lote">Escanear QR</button></aside>
@@ -183,13 +193,41 @@
                         <div id="recepcion-alertas" class="recepcion-alertas" aria-labelledby="recepcion-alertas-titulo"><h5 id="recepcion-alertas-titulo"></h5><p id="recepcion-alertas-resumen"></p><p id="recepcion-alertas-orientacion"></p><button id="recepcion-ver-alertas" class="text-btn" type="button">Consultar alertas y sus detalles</button></div>
                         <div class="recepcion-accesos" role="group" aria-label="Detalles del lote recibido"><button id="recepcion-trazabilidad" class="secondary-btn" type="button" aria-controls="pasaporte-trazabilidad">Consultar trazabilidad</button><button id="recepcion-controles" class="secondary-btn" type="button" aria-controls="pasaporte-evidencias">Consultar controles y evidencias</button></div>
                         <p id="recepcion-revision-previa" class="recepcion-revision-previa"></p>
-                        <div class="recepcion-acciones"><button id="recepcion-continuar" class="primary-btn" type="button">Continuar al registro <span aria-hidden="true">→</span></button></div>
+                        <div class="recepcion-acciones"><button id="recepcion-continuar" class="primary-btn" type="button">Ir a registrar la revisión <span aria-hidden="true">→</span></button></div>
                     </section>
                     <section id="recepcion-registrar" class="recepcion-panel" aria-labelledby="recepcion-registrar-titulo" tabindex="-1" hidden>
                         <h4 id="recepcion-registrar-titulo">Deja constancia de tu revisión</h4>
                         <p class="recepcion-alcance">Se registra una <strong>revisión interna simulada</strong>. No equivale a certificación sanitaria, aprobación de la mercadería ni validación oficial.</p>
                         <div id="recepcion-registro" class="recepcion-registro" role="region" aria-labelledby="recepcion-registro-estado" tabindex="-1"><span class="overline">REGISTRO INTERNO DE ESTE NAVEGADOR</span><h5 id="recepcion-registro-estado"></h5><p id="recepcion-registro-detalle"></p><time id="recepcion-registro-fecha" hidden></time></div>
                         <p class="recepcion-fuente recepcion-almacenamiento"><strong>Se guarda solo en este navegador.</strong> Solo se guarda el identificador del lote, la fecha/hora y el estado de revisión interna. No identifica a una persona ni se sincroniza con otros equipos. Por cada lote se conserva una única revisión. Si borras los datos del navegador, puedes perder esta constancia.</p>
+                        <section id="recepcion-discrepancia" class="recepcion-discrepancia" aria-labelledby="recepcion-discrepancia-titulo">
+                            <h5 id="recepcion-discrepancia-titulo">¿Encontraste diferencias con la mercadería?</h5>
+                            <p id="recepcion-discrepancia-estado" class="recepcion-discrepancia-estado">Sin discrepancias registradas para este lote.</p>
+                            <button id="recepcion-discrepancia-abrir" class="secondary-btn" type="button" aria-expanded="false" aria-controls="recepcion-discrepancia-form">Registrar discrepancia</button>
+                            <form id="recepcion-discrepancia-form" class="recepcion-discrepancia-form" novalidate hidden>
+                                <label for="recepcion-discrepancia-tipo">Tipo de diferencia</label>
+                                <select id="recepcion-discrepancia-tipo" name="recepcion-discrepancia-tipo" aria-describedby="recepcion-discrepancia-tipo-error">
+                                    <option value="">Selecciona una opción</option>
+                                    <option value="cantidad">Cantidad recibida</option>
+                                    <option value="calidad">Estado o calidad visible</option>
+                                    <option value="etiqueta">Etiqueta o código del lote</option>
+                                    <option value="documentos">Documentación</option>
+                                    <option value="otro">Otra diferencia</option>
+                                </select>
+                                <p id="recepcion-discrepancia-tipo-error" class="campo-error" hidden></p>
+                                <label for="recepcion-discrepancia-nota">Observaciones</label>
+                                <p id="recepcion-discrepancia-ayuda" class="form-help">Describe qué encontraste, entre 10 y 300 caracteres. Se guarda solo en este navegador.</p>
+                                <textarea id="recepcion-discrepancia-nota" name="recepcion-discrepancia-nota" rows="3" maxlength="300" aria-describedby="recepcion-discrepancia-ayuda recepcion-discrepancia-nota-error"></textarea>
+                                <p id="recepcion-discrepancia-nota-error" class="campo-error" hidden></p>
+                                <div class="recepcion-acciones"><button id="recepcion-discrepancia-guardar" class="primary-btn" type="submit">Guardar discrepancia como pendiente</button><button id="recepcion-discrepancia-cancelar" class="text-btn" type="button">Cancelar</button></div>
+                            </form>
+                            <div id="recepcion-discrepancia-registro" class="recepcion-discrepancia-registro" hidden>
+                                <p><strong id="recepcion-discrepancia-resumen"></strong></p>
+                                <p id="recepcion-discrepancia-detalle"></p>
+                                <div class="recepcion-acciones"><button id="recepcion-discrepancia-resolver" class="secondary-btn" type="button">Marcar discrepancia como revisada</button><button id="recepcion-discrepancia-volver" class="text-btn" type="button">Volver a revisar los datos</button></div>
+                            </div>
+                            <p id="recepcion-discrepancia-mensaje" class="form-message" role="status" aria-live="polite" aria-atomic="true"></p>
+                        </section>
                         <div class="recepcion-acciones"><button id="recepcion-guardar" class="primary-btn" type="button">Registrar revisión interna</button><button id="recepcion-volver-revisar" class="secondary-btn" type="button">Volver a revisar</button></div>
                         <div id="recepcion-recuperacion" class="recepcion-recuperacion" hidden><p>El registro local de este lote contiene datos inválidos. No se sobrescribirá automáticamente.</p><button id="recepcion-descartar-invalido" class="text-btn" type="button" aria-expanded="false" aria-controls="recepcion-confirmar-descarte">Descartar registro local inválido</button><div id="recepcion-confirmar-descarte" hidden><p>Se eliminará únicamente el registro local inválido de este lote. Los datos de demostración no cambian.</p><button id="recepcion-confirmar-borrado" class="secondary-btn" type="button">Confirmar descarte</button><button id="recepcion-cancelar-borrado" class="text-btn" type="button">Cancelar</button></div></div>
                     </section>
@@ -321,6 +359,9 @@
                                     <div><dt>Tipo de análisis registrado</dt><dd id="evidencia-analisis-tipo"></dd></div>
                                     <div><dt>Contenido registrado</dt><dd id="evidencia-analisis-resultado"></dd></div>
                                 </dl>
+                                <h6 id="evidencia-resultados-titulo">Resumen de resultados</h6>
+                                <div id="evidencia-resultados" class="evidencia-resultados" aria-labelledby="evidencia-resultados-titulo"></div>
+                                <p id="evidencia-documento" class="evidencia-documento" role="status"></p>
                                 <p>Se reproduce únicamente la información registrada. Este ejemplo académico no permite concluir la inocuidad del lote.</p>
                             </section>
                             <div class="evidencia-alcance"><h6>Alcance y limitaciones</h6><p id="evidencia-alcance"></p><p id="evidencia-limitaciones"></p></div>
@@ -348,6 +389,7 @@
                             <section id="alerta-detalle" class="alerta-detalle" aria-labelledby="alerta-detalle-titulo" tabindex="-1" hidden>
                                 <div class="alerta-detalle-cabecera"><div><span class="overline">DETALLE DEL AVISO</span><h6 id="alerta-detalle-titulo"></h6></div><button id="alertas-volver-listado-arriba" class="text-btn" type="button">← Volver a coincidencias</button></div>
                                 <div class="alerta-contexto"><strong id="alerta-producto"></strong><span id="alerta-lote"></span><span class="alerta-simulacion">Simulación académica</span></div>
+                                <section class="alerta-motivo-bloque" aria-labelledby="alerta-motivo-titulo"><h6 id="alerta-motivo-titulo">Motivo de la alerta</h6><p id="alerta-motivo"></p><h6>Qué revisar</h6><p id="alerta-revisar"></p></section>
                                 <p id="alerta-descripcion" class="alerta-descripcion"></p>
                                 <dl class="alerta-metadatos">
                                     <div><dt>Identificador del aviso</dt><dd id="alerta-id"></dd></div>
@@ -363,7 +405,7 @@
                         </section>
                         <form id="alertas-form" class="alertas-form" novalidate>
                             <label for="alertas-codigo">Código de lote para consultar alertas</label>
-                            <p id="alertas-ayuda" class="form-help">Usa O360-DEMO-001 u O360-DEMO-002. Si buscas otro lote registrado, su pasaporte se abrirá en esta misma pestaña.</p>
+                            <p id="alertas-ayuda" class="form-help">Usa O360-DEMO-001 u O360-DEMO-002 (con la letra O inicial). Si buscas otro lote registrado, su pasaporte se abrirá en esta misma pestaña.</p>
                             <div class="form-row"><input id="alertas-codigo" name="alertas-codigo" type="search" maxlength="20" autocomplete="off" spellcheck="false" placeholder="O360-DEMO-001" required aria-describedby="alertas-ayuda alertas-mensaje"><button class="primary-btn" type="submit">Buscar alertas</button></div>
                             <div class="alertas-form-acciones"><button id="alertas-lote-actual" class="text-btn" type="button">Consultar lote del pasaporte</button><button id="alertas-nueva-consulta" class="text-btn" type="button">Nueva consulta</button></div>
                             <p id="alertas-mensaje" class="form-message" role="status" aria-live="polite" aria-atomic="true"></p>
@@ -559,6 +601,36 @@
             </div>
         </section>
 
+        <!-- About-The-Product y About-The-Team (configuración centralizada en assets/scripts/video-config.js) -->
+        <section class="section about-videos" id="sobre-origen360" aria-labelledby="about-videos-titulo">
+            <div class="section-title">
+                <span class="overline">SOBRE EL PROYECTO</span>
+                <h2 id="about-videos-titulo">Conoce Origen360 y a su equipo</h2>
+                <p>La propuesta de Origen360 Perú contada por su equipo, y quiénes están detrás del proyecto.</p>
+            </div>
+            <div class="about-video-grid">
+                <article class="about-video-card" data-video-slot="aboutProduct" aria-labelledby="about-product-titulo">
+                    <div class="about-video-frame"><p class="about-video-noscript">Activa JavaScript para reproducir el video aquí, o ábrelo en YouTube.</p></div>
+                    <div class="about-video-info">
+                        <span class="video-numero">ABOUT-THE-PRODUCT</span>
+                        <h3 id="about-product-titulo">Sobre el producto</h3>
+                        <p>Propuesta de negocio y características principales de Origen360 Perú.</p>
+                        <a class="text-btn about-video-link" href="https://www.youtube.com/watch?v=6W1tjjV5K4M" target="_blank" rel="noopener noreferrer">Ver en YouTube <span class="sr-only">(se abre en una pestaña nueva)</span></a>
+                        <p class="about-video-status sr-only" role="status" aria-live="polite"></p>
+                    </div>
+                </article>
+                <article class="about-video-card" data-video-slot="aboutTeam" aria-labelledby="about-team-titulo">
+                    <div class="about-video-frame"><p class="about-video-noscript">Video en preparación.</p></div>
+                    <div class="about-video-info">
+                        <span class="video-numero">ABOUT-THE-TEAM</span>
+                        <h3 id="about-team-titulo">Sobre el equipo</h3>
+                        <p>Gaviria Huaman, Gian Franco (Team Leader) y Paredes Ortega, Cristhian.</p>
+                        <p class="about-video-status sr-only" role="status" aria-live="polite"></p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
         <!-- Público objetivo -->
         <section class="section para-quien" id="para-quien">
             <div class="section-title">
@@ -711,7 +783,7 @@
     <footer class="footer">
         <div class="footer-main">
             <div class="footer-brand"><img src="assets/images/logo-origen360.png" alt="Origen360 Perú" class="footer-logo" width="2048" height="682" loading="lazy"><p>Información agrícola con origen, contexto y límites claros.</p></div>
-            <nav class="footer-links" aria-labelledby="footer-explorar"><h2 id="footer-explorar">Explorar</h2><a href="#consulta">Consultar lote</a><a class="acceso-alertas" href="#consulta">Alertas</a><a href="#como-funciona">Cómo funciona</a><a href="#videos">Videos</a></nav>
+            <nav class="footer-links" aria-labelledby="footer-explorar"><h2 id="footer-explorar">Explorar</h2><a href="#consulta">Consultar lote</a><a class="acceso-alertas" href="#consulta">Alertas</a><a href="#como-funciona">Cómo funciona</a><a href="#videos">Videos</a><a href="#sobre-origen360">Sobre el proyecto</a></nav>
             <div class="footer-commercial"><h2>Comerciantes e información</h2><a class="acceso-recepcion" href="#consulta">Recepción de mercadería <span aria-hidden="true">→</span></a><p>Proyecto académico. La revisión comercial se guarda únicamente en este navegador.</p><h2>Integrantes</h2><p>Gaviria Huaman, Gian Franco<br>Paredes Ortega, Cristhian</p><a href="#inicio">Volver al inicio ↑</a></div>
         </div>
         <div class="footer-bottom"><p>© <span id="anio">2026</span> Origen360 Perú</p><p>Datos simulados, sin verificación oficial.</p></div>
