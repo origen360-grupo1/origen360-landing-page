@@ -129,7 +129,7 @@
 .rep-card header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .rep-card h3 { font-family: var(--font-head); font-weight: 400; font-size: 22px; line-height: 1.15; color: var(--color-text); }
 .rep-sub { margin-top: 4px; font-size: 13px; color: var(--color-muted); }
-.rep-fuente-tag { flex: none; padding: 3px 8px; border: 1px solid var(--color-border-control); border-radius: 2px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--color-muted); }
+.rep-fuente-tag { flex: none; padding: 3px 8px; border: 1px solid var(--color-border-control); border-radius: 2px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--color-muted); }
 .rep-fuente-tag.sim { color: var(--color-accent); border-color: var(--color-accent); }
 .rep-leyenda { display: flex; flex-wrap: wrap; gap: 6px 8px; }
 .rep-leyenda-item { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border: 1.5px solid var(--color-border-control); border-radius: 999px; background: transparent; color: var(--color-text); font: 600 13px/1.2 var(--font-body); cursor: pointer; transition: background-color 140ms ease, border-color 140ms ease, opacity 140ms ease; }
@@ -183,7 +183,7 @@
 .rep-tabla-datos { width: 100%; margin-top: 4px; border-collapse: collapse; font-size: 13px; }
 .rep-tabla-datos caption { padding: 4px 0 8px; text-align: left; font-weight: 700; }
 .rep-tabla-datos th, .rep-tabla-datos td { padding: 8px 10px; border-bottom: 1px solid var(--color-border); text-align: left; font-variant-numeric: tabular-nums; }
-.rep-tabla-datos thead th { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--color-muted); }
+.rep-tabla-datos thead th { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--color-muted); }
 .rep-sin-datos { padding: 6px 0 12px; font-size: 13px; color: var(--color-muted); }
 .rep-vacio-grafico { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 36px 16px; border: 1.5px dashed var(--color-border-control); border-radius: var(--radius-card); text-align: center; font-size: 14px; color: var(--color-muted); }
 .rep-vacio-grafico svg { color: var(--color-muted); }
@@ -267,7 +267,7 @@ th[aria-sort="ascending"] .rep-orden, th[aria-sort="descending"] .rep-orden { co
     #rep-tabla, #rep-tabla tbody, #rep-tabla tr { display: block; }
     #rep-tabla tbody tr { margin-bottom: 10px; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); overflow: hidden; }
     #rep-tabla tbody th, #rep-tabla tbody td { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 10px; padding: 9px 14px; }
-    #rep-tabla tbody th::before, #rep-tabla tbody td::before { content: attr(data-label); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-muted); padding-top: 2px; }
+    #rep-tabla tbody th::before, #rep-tabla tbody td::before { content: attr(data-label); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-muted); padding-top: 2px; }
     #rep-tabla tbody th { background: var(--color-surface-tint); }
 }
 
@@ -303,3 +303,34 @@ th[aria-sort="ascending"] .rep-orden, th[aria-sort="descending"] .rep-orden { co
     .header .nav-alertas-mobile { display: none; }
     .header .nav .acceso-alertas { display: flex; }
 }
+
+/* ---------- TB2: correcciones de auditoría UX ---------- */
+/* H03: la O inicial y el cero se distinguen con una fuente monoespaciada con cero marcado */
+#codigo-lote, #recepcion-codigo, #alertas-codigo, .consulta-identificador, .origin-lot-code { font-family: var(--font-mono); font-variant-numeric: slashed-zero; letter-spacing: .02em; }
+/* H05: discrepancias antes de confirmar la recepción */
+.recepcion-discrepancia { display: grid; gap: 10px; margin: 20px 0; padding: 18px; border: 1.5px dashed var(--color-border-control); border-radius: var(--radius-card); background: var(--color-surface); }
+.recepcion-discrepancia h5 { font-size: 18px; }
+.recepcion-discrepancia-estado { font-size: 15px; color: var(--color-muted); }
+.recepcion-discrepancia[data-estado="pendiente"] { border-style: solid; border-color: var(--color-accent); }
+.recepcion-discrepancia[data-estado="pendiente"] .recepcion-discrepancia-estado { color: var(--color-text); font-weight: 600; }
+.recepcion-discrepancia[data-estado="pendiente"] .recepcion-discrepancia-estado::before { content: "⚠ "; color: var(--color-accent); }
+.recepcion-discrepancia-form { display: grid; gap: 8px; }
+.recepcion-discrepancia-form[hidden], .recepcion-discrepancia-registro[hidden] { display: none; }
+.recepcion-discrepancia-form label { font-weight: 700; font-size: 15px; }
+.recepcion-discrepancia-form select, .recepcion-discrepancia-form textarea { width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--color-border-control); border-radius: var(--radius-control); background: var(--color-surface); color: var(--color-text); font: 400 16px/1.45 var(--font-body); }
+.recepcion-discrepancia-form textarea { min-height: 96px; resize: vertical; }
+.recepcion-discrepancia-form [aria-invalid="true"] { border-color: var(--color-error); box-shadow: 0 0 0 1px var(--color-error); }
+.recepcion-discrepancia-registro { padding: 12px 14px; border-left: 4px solid var(--color-accent); background: var(--color-surface-tint); border-radius: 0 var(--radius-control) var(--radius-control) 0; }
+/* H06: resultados de laboratorio */
+.evidencia-resultados { display: grid; gap: 10px; }
+.evidencia-resultados-tabla { width: 100%; border-collapse: collapse; font-size: 15px; }
+.evidencia-resultados-tabla caption { text-align: left; font-weight: 700; padding-bottom: 6px; }
+.evidencia-resultados-tabla th, .evidencia-resultados-tabla td { padding: 8px 10px; border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: top; }
+.evidencia-resultados-tabla thead th { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--color-muted); }
+.evidencia-resultados-fuente { font-size: 14px; color: var(--color-muted); }
+.evidencia-documento { padding: 10px 14px; border-radius: var(--radius-control); font-size: 15px; background: var(--color-surface-tint); }
+.evidencia-documento.documento-no-disponible { border-left: 4px solid var(--color-accent); }
+/* H08: motivo de la alerta */
+.alerta-motivo { font-size: 15px; }
+.alerta-motivo-bloque { display: grid; gap: 6px; margin: 12px 0; padding: 14px 16px; border-left: 4px solid var(--color-accent); background: var(--color-surface-tint); border-radius: 0 var(--radius-control) var(--radius-control) 0; }
+.alerta-motivo-bloque h6 { font-size: 15px; }

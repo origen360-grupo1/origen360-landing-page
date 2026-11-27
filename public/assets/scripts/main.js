@@ -186,6 +186,32 @@ if (typeof window !== 'undefined') window.Origen360Datos = datosDemo;
 // Única identidad activa. El texto del campo no se considera un lote consultado.
 let loteActivoId = null;
 
+// UX audit support data (H06, H08). Kept outside datosDemo so the frozen demo dataset and its test hash stay unchanged.
+// Every value is an academic simulation; none comes from a real laboratory or authority.
+const labResultSummaries = congelarDatos({
+    'LAB-DEMO-001': {
+        summary: 'Caracterización física de una muestra de demostración. Los valores son ilustrativos y no provienen de un laboratorio real.',
+        sampledOn: '18/09/2026',
+        parameters: [
+            { name: 'Peso promedio por unidad', value: '214 g', note: 'Valor ilustrativo' },
+            { name: 'Calibre comercial', value: '18', note: 'Clasificación ilustrativa' },
+            { name: 'Daño visible en la muestra', value: 'No registrado', note: 'Inspección visual ilustrativa' }
+        ],
+        document: null
+    }
+});
+const alertReasons = congelarDatos({
+    'AL-DEMO-001': {
+        reason: 'La referencia de procedencia registrada para O360-DEMO-001 no tiene archivo adjunto, por lo que su alcance debe confirmarse.',
+        review: 'Revisa en Controles y evidencias el registro DOC-DEMO-001 y su alcance antes de usar la procedencia como respaldo.'
+    },
+    'AL-DEMO-002': {
+        reason: 'Se incorporó una observación sobre los datos de transporte del 19/09/2026 en la trazabilidad del lote.',
+        review: 'Revisa la etapa Transporte en Trazabilidad y compárala con la fecha de entrega registrada.'
+    }
+});
+const reasonUnavailable = 'Motivo no disponible: el registro de demostración no describe la condición que originó el aviso.';
+
 function normalizarCodigo(valor) {
     return typeof valor === 'string' ? valor.trim().toUpperCase() : '';
 }
@@ -364,16 +390,30 @@ function esCodigoLote(valor) {
     return /^O360-DEMO-\d{3}$/.test(normalizarCodigo(valor));
 }
 
+// H03: detects the digit 0 typed instead of the letter O (O360-DEMO-001) and returns the corrected code.
+function suggestLetterOCode(valor) {
+    const codigoNormalizado = normalizarCodigo(valor);
+    const candidato = codigoNormalizado.replace(/^0(?=360)/, 'O').replace(/^O360-DEM0-/, 'O360-DEMO-');
+    return candidato !== codigoNormalizado && /^O360-DEMO-\d{3}$/.test(candidato) ? candidato : null;
+}
+
+function mensajeLetraO(sugerencia) {
+    return 'El código empieza con la letra O, no con el número 0. ¿Quisiste escribir ' + sugerencia + '?';
+}
+
 function resolverBusqueda(entrada, modo = 'general', lotes = Object.values(datosDemo.lotes)) {
     const valor = typeof entrada === 'string' ? entrada.trim() : '';
     if (!valor) return { estado: 'entrada-invalida', lotes: [], mensaje: 'Escribe un producto o un código para continuar.' };
     if (valor.length > 80) return { estado: 'entrada-invalida', lotes: [], mensaje: 'Usa un máximo de 80 caracteres y vuelve a intentar.' };
 
     if (modo === 'codigo' || /\d/.test(valor) || /^O360/i.test(valor)) {
-        if (!esCodigoLote(valor)) return {
-            estado: 'formato-invalido', lotes: [],
-            mensaje: 'Formato incorrecto. Usa O360-DEMO seguido de tres dígitos, por ejemplo O360-DEMO-001.'
-        };
+        if (!esCodigoLote(valor)) {
+            const sugerencia = suggestLetterOCode(valor);
+            return {
+                estado: 'formato-invalido', lotes: [], sugerencia: sugerencia,
+                mensaje: sugerencia ? mensajeLetraO(sugerencia) : 'Formato incorrecto. Usa O360-DEMO seguido de tres dígitos, por ejemplo O360-DEMO-001.'
+            };
+        }
         const coincidencias = lotes.filter(function (lote) { return lote.id === normalizarCodigo(valor); });
         return {
             estado: coincidencias.length ? 'encontrado' : 'sin-resultados', lotes: coincidencias,
@@ -894,6 +934,7 @@ function seleccionarEvidencia(id, loteEsperadoId) {
     nivel.setAttribute('data-nivel', respaldo.clave);
     document.getElementById('evidencia-predictiva').hidden = respaldo.clave !== 'predictiva';
     document.getElementById('evidencia-laboratorio').hidden = registro.categoria !== 'laboratorio';
+    if (registro.categoria === 'laboratorio') renderLabResults(registro);
     document.getElementById('evidencia-archivo').textContent = textoAdjunto(registro);
     const detalle = document.getElementById('evidencia-detalle');
     detalle.setAttribute('data-lote-id', contexto.lote.id);
@@ -901,6 +942,49 @@ function seleccionarEvidencia(id, loteEsperadoId) {
     document.getElementById('evidencias-vista-lista').hidden = true;
     detalle.hidden = false;
     enfocarDocumento(detalle);
+}
+
+// H06: shows the simulated results summary, source, date, scope and the document state of a lab record.
+function renderLabResults(registro) {
+    const contenedor = document.getElementById('evidencia-resultados');
+    const documento = document.getElementById('evidencia-documento');
+    if (!contenedor || !documento) return;
+    contenedor.textContent = '';
+    const resumen = labResultSummaries[registro.id];
+    if (!resumen) {
+        contenedor.appendChild(crearElemento('p', 'pasaporte-vacio', 'Resultados no disponibles: este registro no incluye un resumen consultable.'));
+    } else {
+        contenedor.appendChild(crearElemento('p', 'evidencia-resultados-resumen', resumen.summary));
+        const tabla = crearElemento('table', 'evidencia-resultados-tabla');
+        const titulo = crearElemento('caption', '', 'Parámetros de la muestra · Simulación académica');
+        tabla.appendChild(titulo);
+        const cabecera = crearElemento('thead');
+        const filaCabecera = crearElemento('tr');
+        ['Parámetro', 'Resultado', 'Nota'].forEach(function (texto) {
+            const celda = crearElemento('th', '', texto);
+            celda.setAttribute('scope', 'col');
+            filaCabecera.appendChild(celda);
+        });
+        cabecera.appendChild(filaCabecera);
+        tabla.appendChild(cabecera);
+        const cuerpo = crearElemento('tbody');
+        resumen.parameters.forEach(function (parametro) {
+            const fila = crearElemento('tr');
+            const nombre = crearElemento('th', '', parametro.name);
+            nombre.setAttribute('scope', 'row');
+            fila.appendChild(nombre);
+            fila.appendChild(crearElemento('td', '', parametro.value));
+            fila.appendChild(crearElemento('td', '', parametro.note));
+            cuerpo.appendChild(fila);
+        });
+        tabla.appendChild(cuerpo);
+        contenedor.appendChild(tabla);
+        contenedor.appendChild(crearElemento('p', 'evidencia-resultados-fuente', 'Fuente: ' + textoDisponible(registro.entidad) + ' · Fecha de muestra: ' + textoDisponible(resumen.sampledOn) + ' · Alcance: solo la muestra descrita.'));
+    }
+    const disponible = Boolean(registro.archivo || (resumen && resumen.document));
+    documento.className = 'evidencia-documento ' + (disponible ? 'documento-disponible' : 'documento-no-disponible');
+    documento.textContent = disponible ? 'Documento disponible para consulta.' :
+        'Documento no disponible: el registro no tiene archivo adjunto en esta demostración. Estos resultados no demuestran la inocuidad del lote.';
 }
 
 function volverAListaEvidencias() {
@@ -930,7 +1014,10 @@ function fechaOrdenAlerta(valor) {
 function buscarAlertasPorCodigo(entrada, registros = datosDemo.alertas) {
     const id = normalizarCodigo(entrada);
     if (!id) return { codigo: '', estado: 'entrada-invalida', coincidencias: [], mensaje: 'Ingresa un código de lote para consultar alertas.' };
-    if (!esCodigoLote(id)) return { codigo: id, estado: 'entrada-invalida', coincidencias: [], mensaje: 'Formato incorrecto. Usa O360-DEMO seguido de tres dígitos, por ejemplo O360-DEMO-001.' };
+    if (!esCodigoLote(id)) {
+        const sugerencia = suggestLetterOCode(id);
+        return { codigo: id, estado: 'entrada-invalida', coincidencias: [], sugerencia: sugerencia, mensaje: sugerencia ? mensajeLetraO(sugerencia) : 'Formato incorrecto. Usa O360-DEMO seguido de tres dígitos, por ejemplo O360-DEMO-001.' };
+    }
     const coincidencias = registros.filter(function (registro) { return registro.loteId === id && !esAvisoPredictivo(registro); }).slice().sort(function (a, b) {
         const primera = fechaOrdenAlerta(a.fecha), segunda = fechaOrdenAlerta(b.fecha);
         if (primera === null && segunda !== null) return 1;
@@ -999,6 +1086,8 @@ function crearTarjetaAlerta(registro) {
     tarjeta.appendChild(crearElemento('p', 'alerta-coincidencia', 'Coincidencia de demostración'));
     tarjeta.appendChild(crearElemento('p', 'consulta-identificador', textoDisponible(registro.loteId) + ' · ' + textoDisponible(registro.id)));
     tarjeta.appendChild(crearElemento('h6', '', textoDisponible(registro.titulo)));
+    const motivo = alertReasons[registro.id];
+    tarjeta.appendChild(crearElemento('p', 'alerta-motivo', 'Motivo: ' + (motivo ? motivo.reason : reasonUnavailable)));
     const fuente = fuenteDeAlerta(registro);
     const etiquetas = crearElemento('div', 'alerta-etiquetas');
     etiquetas.appendChild(crearElemento('span', 'alerta-tipo-fuente fuente-' + fuente.clase, fuente.etiqueta));
@@ -1094,7 +1183,9 @@ function seleccionarAlerta(id, loteEsperadoId) {
         'alerta-detalle-titulo': registro.titulo, 'alerta-producto': contexto.lote.producto, 'alerta-lote': contexto.lote.id,
         'alerta-descripcion': registro.descripcion, 'alerta-id': registro.id, 'alerta-fecha': registro.fecha,
         'alerta-estado': registro.estado, 'alerta-fuente': fuente.fuente, 'alerta-naturaleza': fuente.naturaleza,
-        'alerta-actualizacion': fuente.actualizacion, 'alerta-alcance': registro.alcance, 'alerta-limitaciones': fuente.limitaciones
+        'alerta-actualizacion': fuente.actualizacion, 'alerta-alcance': registro.alcance, 'alerta-limitaciones': fuente.limitaciones,
+        'alerta-motivo': alertReasons[registro.id] ? alertReasons[registro.id].reason : reasonUnavailable,
+        'alerta-revisar': alertReasons[registro.id] ? alertReasons[registro.id].review : 'Orientación no disponible: consulta la fuente y el alcance del aviso.'
     };
     Object.entries(datos).forEach(function (dato) { mostrarDato(dato[0], dato[1]); });
     const detalle = document.getElementById('alerta-detalle');
@@ -1698,6 +1789,131 @@ function leerRevisionRecepcion(loteId) {
     }
 }
 
+// H05: a discrepancy is stored apart from the internal review and blocks confirming the reception until it is reviewed.
+const discrepancyPrefix = 'origen360.discrepancia.v1.';
+const discrepancyTypes = Object.freeze({
+    cantidad: 'Cantidad recibida', calidad: 'Estado o calidad visible', etiqueta: 'Etiqueta o código del lote',
+    documentos: 'Documentación', otro: 'Otra diferencia'
+});
+
+function isValidDiscrepancy(registro, loteId) {
+    if (!registro || typeof registro !== 'object' || Array.isArray(registro) || registro.loteId !== loteId) return false;
+    if (!Object.prototype.hasOwnProperty.call(discrepancyTypes, registro.tipo)) return false;
+    if (typeof registro.nota !== 'string' || registro.nota.trim().length < 10 || registro.nota.length > 300) return false;
+    if (registro.estado !== 'pendiente_revision' && registro.estado !== 'revisada') return false;
+    return typeof registro.fechaHora === 'string' && Number.isFinite(new Date(registro.fechaHora).getTime());
+}
+
+function readDiscrepancy(loteId) {
+    try {
+        const valor = window.localStorage.getItem(discrepancyPrefix + loteId);
+        if (valor === null) return { estado: 'sin-registro', registro: null };
+        let registro;
+        try { registro = JSON.parse(valor); } catch (error) { return { estado: 'invalido', registro: null }; }
+        if (!isValidDiscrepancy(registro, loteId)) return { estado: 'invalido', registro: null };
+        return { estado: registro.estado === 'pendiente_revision' ? 'pendiente' : 'revisada', registro: registro };
+    } catch (error) {
+        return { estado: 'error', registro: null };
+    }
+}
+
+function discrepancyMessage(texto, error = false) {
+    const nodo = document.getElementById('recepcion-discrepancia-mensaje');
+    nodo.textContent = texto;
+    nodo.className = 'form-message' + (error ? ' error' : ' ok');
+}
+
+function renderDiscrepancy() {
+    const contexto = obtenerContextoLoteActivo();
+    const seccion = document.getElementById('recepcion-discrepancia');
+    if (!contexto || !seccion) return;
+    const lectura = readDiscrepancy(contexto.lote.id);
+    const revision = leerRevisionRecepcion(contexto.lote.id);
+    const registroVisible = lectura.estado === 'pendiente' || lectura.estado === 'revisada';
+    seccion.setAttribute('data-estado', lectura.estado);
+    document.getElementById('recepcion-discrepancia-registro').hidden = !registroVisible;
+    const abrir = document.getElementById('recepcion-discrepancia-abrir');
+    abrir.hidden = registroVisible;
+    abrir.disabled = revision.estado === 'guardado';
+    document.getElementById('recepcion-discrepancia-resolver').hidden = lectura.estado !== 'pendiente';
+    const estado = document.getElementById('recepcion-discrepancia-estado');
+    if (lectura.estado === 'pendiente') {
+        estado.textContent = 'Recepción con discrepancias · Pendiente de revisión. No se puede registrar como conforme hasta revisarla.';
+    } else if (lectura.estado === 'revisada') {
+        estado.textContent = 'Discrepancia revisada. Ya puedes registrar la revisión interna si los datos coinciden.';
+    } else if (revision.estado === 'guardado') {
+        estado.textContent = 'La revisión interna ya fue registrada. Las discrepancias se registran antes de confirmar.';
+    } else if (lectura.estado === 'invalido' || lectura.estado === 'error') {
+        estado.textContent = 'No se pudo leer el registro local de discrepancias de este lote.';
+    } else {
+        estado.textContent = 'Sin discrepancias registradas para este lote.';
+    }
+    if (registroVisible) {
+        document.getElementById('recepcion-discrepancia-resumen').textContent = (lectura.estado === 'pendiente' ? 'Pendiente de revisión' : 'Revisada') + ' · ' + discrepancyTypes[lectura.registro.tipo];
+        document.getElementById('recepcion-discrepancia-detalle').textContent = lectura.registro.nota + ' (' + formatearFechaRecepcion(lectura.registro.fechaHora) + ')';
+    }
+}
+
+function toggleDiscrepancyForm(abrir) {
+    const formulario = document.getElementById('recepcion-discrepancia-form');
+    formulario.hidden = !abrir;
+    document.getElementById('recepcion-discrepancia-abrir').setAttribute('aria-expanded', String(abrir));
+    ['tipo', 'nota'].forEach(function (campo) {
+        document.getElementById('recepcion-discrepancia-' + campo + '-error').hidden = true;
+        document.getElementById('recepcion-discrepancia-' + campo).removeAttribute('aria-invalid');
+    });
+    if (abrir) document.getElementById('recepcion-discrepancia-tipo').focus();
+}
+
+function saveDiscrepancy() {
+    const contexto = obtenerContextoLoteActivo();
+    if (!contexto || !recepcionActiva) return;
+    const tipo = document.getElementById('recepcion-discrepancia-tipo').value;
+    const nota = document.getElementById('recepcion-discrepancia-nota').value.trim();
+    const errores = {};
+    if (!Object.prototype.hasOwnProperty.call(discrepancyTypes, tipo)) errores.tipo = 'Elige el tipo de diferencia encontrada.';
+    if (nota.length < 10) errores.nota = 'Describe la diferencia con al menos 10 caracteres.';
+    else if (nota.length > 300) errores.nota = 'Usa un máximo de 300 caracteres.';
+    ['tipo', 'nota'].forEach(function (campo) {
+        const error = document.getElementById('recepcion-discrepancia-' + campo + '-error');
+        error.textContent = errores[campo] || '';
+        error.hidden = !errores[campo];
+        if (errores[campo]) document.getElementById('recepcion-discrepancia-' + campo).setAttribute('aria-invalid', 'true');
+        else document.getElementById('recepcion-discrepancia-' + campo).removeAttribute('aria-invalid');
+    });
+    if (Object.keys(errores).length) {
+        document.getElementById('recepcion-discrepancia-' + (errores.tipo ? 'tipo' : 'nota')).focus();
+        return;
+    }
+    const registro = { loteId: contexto.lote.id, tipo: tipo, nota: nota, estado: 'pendiente_revision', fechaHora: new Date().toISOString() };
+    try {
+        window.localStorage.setItem(discrepancyPrefix + contexto.lote.id, JSON.stringify(registro));
+        if (readDiscrepancy(contexto.lote.id).estado !== 'pendiente') throw new Error('Registro no confirmado');
+        document.getElementById('recepcion-discrepancia-form').reset();
+        toggleDiscrepancyForm(false);
+        discrepancyMessage('Discrepancia guardada como pendiente de revisión para ' + contexto.lote.id + '. La recepción no se confirma.');
+    } catch (error) {
+        discrepancyMessage('No pudimos guardar la discrepancia en este navegador. Revisa el almacenamiento y reintenta.', true);
+    }
+    pintarRevisionRecepcion();
+}
+
+function resolveDiscrepancy() {
+    const contexto = obtenerContextoLoteActivo();
+    if (!contexto) return;
+    const lectura = readDiscrepancy(contexto.lote.id);
+    if (lectura.estado !== 'pendiente') return;
+    try {
+        const registro = Object.assign({}, lectura.registro, { estado: 'revisada' });
+        window.localStorage.setItem(discrepancyPrefix + contexto.lote.id, JSON.stringify(registro));
+        discrepancyMessage('Discrepancia marcada como revisada. Comprueba los datos antes de registrar la revisión interna.');
+    } catch (error) {
+        discrepancyMessage('No pudimos actualizar la discrepancia en este navegador.', true);
+    }
+    pintarRevisionRecepcion();
+    document.getElementById('recepcion-guardar').focus();
+}
+
 function formatearFechaRecepcion(fechaHora) {
     // La fecha se almacena en UTC y se muestra en la zona horaria del navegador.
     return new Date(fechaHora).toLocaleString('es-PE', { year: 'numeric', month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
@@ -1725,8 +1941,10 @@ function pintarRevisionRecepcion(lectura) {
         invalido ? 'La revisión local no puede recuperarse: contiene datos inválidos. Revisa las opciones en Registrar revisión.' :
             error ? 'No se pudo comprobar si hay una revisión previa: almacenamiento local no disponible.' : 'Este lote aún no tiene una revisión interna registrada en este navegador.';
     const boton = document.getElementById('recepcion-guardar');
-    boton.disabled = guardado || invalido || guardandoRecepcion;
-    boton.textContent = guardado ? 'Revisión ya registrada' : error ? 'Reintentar registro' : 'Registrar revisión interna';
+    const discrepanciaPendiente = readDiscrepancy(contexto.lote.id).estado === 'pendiente';
+    boton.disabled = guardado || invalido || guardandoRecepcion || discrepanciaPendiente;
+    boton.textContent = guardado ? 'Revisión ya registrada' : discrepanciaPendiente ? 'Revisa la discrepancia antes de confirmar' : error ? 'Reintentar registro' : 'Registrar revisión interna';
+    renderDiscrepancy();
     document.getElementById('recepcion-recuperacion').hidden = !invalido;
     cerrarConfirmacionDescarte();
 }
@@ -1735,6 +1953,11 @@ function registrarRevisionRecepcion() {
     const contexto = obtenerContextoLoteActivo();
     if (!recepcionActiva || pasoRecepcion !== 3 || !contexto || guardandoRecepcion || !ficha.hidden ||
         document.getElementById('recepcion-comercial').getAttribute('data-lote-id') !== contexto.lote.id) return;
+    if (readDiscrepancy(contexto.lote.id).estado === 'pendiente') {
+        mensajeRecepcion('Hay una discrepancia pendiente de revisión: la recepción no puede registrarse como conforme.', true);
+        pintarRevisionRecepcion();
+        return;
+    }
     const anterior = leerRevisionRecepcion(contexto.lote.id);
     if (anterior.estado !== 'sin-registro') {
         pintarRevisionRecepcion(anterior);
@@ -1795,6 +2018,16 @@ document.getElementById('recepcion-volver-revisar').addEventListener('click', fu
     mensajeRecepcion('Paso 2 de 3. Revisa los datos y las fuentes del lote recibido.');
 });
 document.getElementById('recepcion-guardar').addEventListener('click', registrarRevisionRecepcion);
+document.getElementById('recepcion-discrepancia-abrir').addEventListener('click', function () { toggleDiscrepancyForm(true); });
+document.getElementById('recepcion-discrepancia-cancelar').addEventListener('click', function () {
+    toggleDiscrepancyForm(false);
+    document.getElementById('recepcion-discrepancia-abrir').focus();
+});
+document.getElementById('recepcion-discrepancia-form').addEventListener('submit', function (evento) { evento.preventDefault(); saveDiscrepancy(); });
+document.getElementById('recepcion-discrepancia-resolver').addEventListener('click', resolveDiscrepancy);
+document.getElementById('recepcion-discrepancia-volver').addEventListener('click', function () {
+    if (recepcionActiva) mostrarPasoRecepcion(2);
+});
 document.getElementById('recepcion-descartar-invalido').addEventListener('click', function () {
     const contexto = obtenerContextoLoteActivo();
     if (!recepcionActiva || pasoRecepcion !== 3 || !contexto || leerRevisionRecepcion(contexto.lote.id).estado !== 'invalido') return;
