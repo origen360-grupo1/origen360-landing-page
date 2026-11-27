@@ -23,12 +23,13 @@ Landing page académica de **trazabilidad alimentaria por lotes**. Muestra cómo
 ## 1. Equipo y contexto académico
 
 - **Universidad:** Universidad Peruana de Ciencias Aplicadas (UPC).
-- **Curso:** IHC y Tecnologías Móviles (SI385) · **NRC:** 16734 · **Grupo:** 1.
+- **Curso:** IHC y Tecnologías Móviles (1ASI0385) · **NRC:** 16734 · **Ciclo:** 202620 · **Grupo:** 1.
+- **Entrega:** TB2 · Landing Page V3 (versión `v3.0.0`).
 - **Organización de GitHub:** [origen360-grupo1](https://github.com/origen360-grupo1).
 
 **Integrantes**
 
-- Gaviria Huaman, Gian Franco
+- Gaviria Huaman, Gian Franco (Team Leader)
 - Paredes Ortega, Cristhian
 
 Las contribuciones de cada integrante pueden consultarse en el historial de commits y en GitHub Insights.
@@ -58,6 +59,12 @@ Las contribuciones de cada integrante pueden consultarse en el historial de comm
 - **Modo de color y recorrido guiado** como apoyo de interfaz.
 - **Videos ilustrativos** (cosecha, distribución y mercado), que solo se descargan al reproducirlos.
 - **Diseño responsive** para móvil, tableta y escritorio.
+- **Interfaz bilingüe (TB2):** inglés como idioma inicial y español como alternativa, con selector EN/ES visible en la cabecera. Cambia el atributo `lang`, guarda la preferencia en `localStorage` (`origen360.idioma`) y traduce el contenido estático y el que generan los scripts (mensajes, validaciones, alertas, recepción, reportes y nombres accesibles) desde un diccionario centralizado. Las notas que escribe la persona usuaria no se traducen.
+- **Discrepancias en la recepción (TB2, H05):** se registran con tipo y observación, quedan «pendientes de revisión» y bloquean la confirmación como conforme hasta marcarlas como revisadas.
+- **Resultados de laboratorio ilustrativos (TB2, H06):** tabla de parámetros de muestra rotulada como simulación, con fuente, fecha y alcance, y estado explícito de documento no disponible.
+- **Motivo de cada alerta (TB2, H08)** y qué revisar, en la tarjeta y en el detalle.
+- **Ayuda con el código (TB2, H03):** si se escribe `0360` (cero) se sugiere `O360` (letra O). La búsqueda también acepta los nombres en inglés (*avocado*, *coffee*).
+- **Videos About-The-Product y About-The-Team (TB2):** sección «Sobre el proyecto» con reproductor que no contacta a YouTube hasta pulsar «Reproducir». El video del equipo aún no existe y se muestra como «Video en preparación», sin enlaces inventados.
 
 **Lotes de demostración**
 
@@ -68,7 +75,7 @@ Las contribuciones de cada integrante pueden consultarse en el historial de comm
 
 El segundo lote incluye registros parciales o ausentes para ilustrar cómo se comunican esos casos.
 
-**Accesibilidad.** Enlace para saltar al contenido, idioma declarado, navegación por teclado con foco visible (pestañas con flechas, `Inicio` y `Fin`, menú con `Escape`), roles ARIA y regiones `aria-live` para mensajes de estado, controles táctiles de al menos 48 px, texto de apoyo de 14 px o más, y respeto de la preferencia de movimiento reducido y de colores forzados. No se declara cumplimiento integral de WCAG: no se han hecho pruebas con lectores de pantalla, dispositivos físicos ni personas usuarias.
+**Accesibilidad.** Enlace para saltar al contenido, idioma declarado y actualizado al cambiar de idioma (con aviso en una región `aria-live`), navegación por teclado con foco visible (pestañas con flechas, `Inicio` y `Fin`, menú con `Escape`), roles ARIA y regiones `aria-live` para mensajes de estado, controles táctiles de al menos 48 px, texto de apoyo de 14 px o más, y respeto de la preferencia de movimiento reducido y de colores forzados. No se declara cumplimiento integral de WCAG: no se han hecho pruebas con lectores de pantalla, dispositivos físicos ni personas usuarias.
 
 La sección «Nuestra visión tecnológica» describe capacidades futuras (Big Data, Machine Learning, IA aplicada). **No están implementadas.**
 
@@ -83,7 +90,9 @@ La sección «Nuestra visión tecnológica» describe capacidades futuras (Big D
 - `public/index.html`: estructura y contenido de la landing, la consulta, el pasaporte y la recepción.
 - `public/assets/styles/styles.css`: estilos, con colores, tipografía y espaciados definidos como variables CSS.
 - `public/assets/scripts/main.js`: datos de demostración, búsqueda y confirmación, pasaporte y sus paneles, recepción, escaneo QR y estados de los videos.
-- Scripts complementarios: `motion.js`, `theme.js`, `qr.js`, `tour.js`, `reportes-datos.js`, `sesion.js` y `reportes.js`. Estilos complementarios: `paneles.css` y `apple.css`.
+- Scripts complementarios: `motion.js`, `theme.js`, `qr.js`, `tour.js`, `reportes-datos.js`, `sesion.js` y `reportes.js`.
+- Internacionalización: `i18n-dictionary.js` (traducciones centralizadas, texto fuente en español → inglés) e `i18n.js` (motor: selector, `lang`, preferencia y seguimiento del contenido dinámico con `MutationObserver`). Se cargan antes de `main.js`.
+- Videos About: `video-config.js` (única fuente de los IDs de YouTube) y `about-videos.js` (fachada del reproductor). Estilos complementarios: `paneles.css` y `apple.css`.
 - Sin backend: los datos son un conjunto fijo dentro de `main.js` y las revisiones de recepción se guardan en `localStorage` del navegador.
 
 ## 6. Estructura del proyecto
@@ -93,6 +102,7 @@ origen360-landing-page/
 ├── .github/
 │   └── workflows/
 │       └── pages.yml
+├── acceptance-tests/        # 50 archivos .feature (145 escenarios Gherkin)
 ├── docs/
 │   ├── github-pages.md
 │   └── matriz-aceptacion.md
@@ -102,8 +112,10 @@ origen360-landing-page/
 │   └── assets/
 │       ├── images/
 │       ├── scripts/
+│       │   ├── i18n-dictionary.js, i18n.js
 │       │   ├── main.js
 │       │   ├── motion.js, theme.js, qr.js, tour.js
+│       │   ├── video-config.js, about-videos.js
 │       │   └── reportes-datos.js, sesion.js, reportes.js
 │       ├── styles/
 │       │   └── styles.css, paneles.css, apple.css
@@ -115,9 +127,11 @@ origen360-landing-page/
 │   ├── functional.test.mjs
 │   ├── technical.test.mjs
 │   ├── sesion-reportes.test.mjs
+│   ├── tb2-v3.test.mjs
 │   └── run.mjs
 ├── .gitattributes
 ├── .gitignore
+├── CHANGELOG.md
 ├── Origen360_Requisitos_Codex_AV2.md
 └── README.md
 ```
@@ -141,13 +155,15 @@ Solo `public/` se publica en GitHub Pages. `Origen360_Requisitos_Codex_AV2.md` c
 Requieren Node.js 20 o superior:
 
 ```bash
-node tests/run.mjs            # 54 pruebas: 36 funcionales, 8 técnicas y 10 de sesión/reportes
+node tests/run.mjs            # 63 pruebas: 36 funcionales, 8 técnicas, 10 de sesión/reportes y 9 de TB2 V3
 node scripts/check-pages.mjs  # preflight de publicación en GitHub Pages
 ```
 
 - **Funcionales (36):** ejecutan `main.js` en un entorno DOM simulado y cubren búsqueda y confirmación, pasaporte y sus cinco paneles, evidencias y ausencias, alertas, análisis, recepción y persistencia, QR con detector simulado, menú y estados de video (incluida la carga bajo demanda).
 - **Técnicas (8):** sintaxis y estructura HTML, referencias locales y ARIA, integridad del conjunto de datos, reglas responsive del QR, contraste del foco, integridad de los recursos originales y de las historias de usuario, y cobertura de la matriz de aceptación.
 - **Sesión y reportes (10):** datos de demostración, revisiones locales, filtros, series, exportación CSV y privacidad de la sesión.
+- **TB2 V3 (9):** traducción exacta y de mensajes compuestos, idioma inicial y preferencia persistente, cobertura de traducción del HTML, selector accesible, sugerencia de la letra O, discrepancias, resultados de laboratorio, motivos de alerta e integración de videos.
+- **Especificaciones Gherkin:** `acceptance-tests/` contiene 50 archivos `.feature` y 145 escenarios en español. Documentan los criterios; no se ejecutan automáticamente.
 - **Preflight:** comprueba que todo lo publicado usa rutas relativas válidas bajo un subdirectorio, sin dependencias externas.
 - **Pendiente de verificación manual:** lectores de pantalla, dispositivos físicos, cámara real y otros navegadores. Las pruebas automáticas no sustituyen esas revisiones.
 
@@ -158,16 +174,21 @@ node scripts/check-pages.mjs  # preflight de publicación en GitHub Pages
 - El escaneo de QR depende de `getUserMedia`, `BarcodeDetector` y un contexto seguro (HTTPS o `localhost`); si no están disponibles, se puede escribir el código.
 - Los videos son ilustrativos: muestran actividades agrícolas generales y no documentan los lotes de ejemplo. Pesan en conjunto unos 62 MB.
 - Las funcionalidades de «visión tecnológica» son propuestas futuras.
+- **Traducción:** el texto fuente está en español y el inglés se aplica en el navegador. El archivo CSV de reportes conserva encabezados y valores en español. Un texto nuevo sin entrada en `i18n-dictionary.js` se muestra en español.
+- **Video About-The-Team:** pendiente de grabación y publicación. Para mostrarlo basta con escribir su ID real de YouTube en `video-config.js`.
 
 ## 10. Créditos, procedencia y uso de IA
 
 - **Logo oficial y videos ilustrativos:** son recursos del proyecto y se usan con fines académicos. El repositorio no incluye un registro de su autoría ni de su licencia; si se reutilizan fuera de este contexto, deben confirmarse sus derechos.
 - **Portadas de los videos:** son fotogramas de los propios clips.
+- **Video About-The-Product:** publicado en YouTube (`6W1tjjV5K4M`, canal de Cristhian Paredes Ortega). Título y canal verificados el 26/11/2026; su contenido se revisa manualmente.
 - **Imágenes de las tarjetas «Comerciantes» y «Consumidores»:** imágenes conceptuales **generadas con IA**; no representan lotes, productores ni personas reales. La página lo indica junto a cada una.
 - **Herramientas de IA:** se utilizaron asistentes de IA como apoyo en partes del desarrollo, las pruebas y la documentación. Los commits correspondientes lo indican con `Co-Authored-By`.
 
 ## 11. Flujo de trabajo y despliegue
 
 **Git.** Convención GitFlow: `main` (versión estable), `develop` (integración) y ramas `feature/*` por tarea, integradas primero en `develop` y luego en `main`.
+
+**Versiones.** Se usa versionado semántico; los cambios de cada versión están en [CHANGELOG.md](CHANGELOG.md). Los mensajes de commit siguen Conventional Commits en inglés.
 
 **Publicación.** El workflow `.github/workflows/pages.yml` se ejecuta manualmente: con `publish` desmarcado solo valida (pruebas y preflight); con `publish` marcado despliega únicamente `public/` desde `main`. Detalles en [docs/github-pages.md](docs/github-pages.md).
