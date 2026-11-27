@@ -244,7 +244,7 @@ main:focus { outline: none; }
 .consulta-sello { background: var(--color-surface-tint); color: var(--color-brand); border: 1px solid var(--color-border); padding: 6px 12px; border-radius: 30px; font-size: 12px; font-weight: 700; }
 .consulta-progreso { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: var(--space-6) 0 var(--space-8); border-bottom: 1px solid var(--color-border); }
 .consulta-progreso li { display: flex; align-items: center; gap: var(--space-2); padding: 0 0 var(--space-4); color: var(--color-muted); font-size: 14px; border-bottom: 2px solid transparent; }
-.consulta-progreso li span { display: grid; place-items: center; width: 29px; height: 29px; flex-shrink: 0; border: 1px solid var(--color-border); border-radius: 50%; font-size: 11px; font-weight: 700; }
+.consulta-progreso li span { display: grid; place-items: center; width: 29px; height: 29px; flex-shrink: 0; border: 1px solid var(--color-border); border-radius: 50%; font-size: 12px; font-weight: 700; }
 .consulta-progreso li[aria-current="step"] { color: var(--color-brand); border-bottom-color: var(--color-primary); font-weight: 700; }
 .consulta-progreso li[aria-current="step"] span { color: var(--color-surface); background: var(--color-brand); border-color: var(--color-brand); }
 .consulta-entrada { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(230px, 1fr); align-items: start; gap: var(--space-8); }
@@ -297,7 +297,7 @@ main:focus { outline: none; }
 .pasaporte-accesos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin-bottom: var(--space-6); }
 .pasaporte-accesos a { display: flex; flex-direction: column; justify-content: center; gap: 4px; border: 1px solid var(--color-border-control); border-radius: var(--radius-control); padding: 12px; font-size: 14px; font-weight: 700; color: var(--color-brand); min-height: 70px; }
 .pasaporte-accesos a:hover { background: var(--color-surface-tint); }
-.pasaporte-accesos small { color: var(--color-muted); font-size: 11px; font-weight: 400; }
+.pasaporte-accesos small { color: var(--color-muted); font-size: 12px; font-weight: 400; }
 .pasaporte-pendientes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--space-6); }
 .pasaporte-pendientes section { background: var(--color-background); border: 1px dashed var(--color-border-control); border-radius: var(--radius-control); padding: var(--space-4); }
 .pasaporte-pendientes h4 { color: var(--color-brand); font-size: 16px; margin: var(--space-2) 0; }
@@ -1310,7 +1310,7 @@ html:has(#inicio[data-entrada="teclado"]) { scroll-behavior: auto; }
 
 /* Cinta de demostración: un único aviso persistente en lugar de varios con el mismo peso. */
 .demo-ribbon { background: var(--color-band); color: var(--color-footer-text); font-size: 13px; line-height: 1.4; padding: 8px max(16px, calc((100% - 1200px) / 2 + 40px)); }
-.demo-ribbon span { margin-right: 10px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--color-gold); }
+.demo-ribbon span { margin-right: 10px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--color-gold); }
 
 /* Escala tipográfica: 12 / 14 / 16 / 18 / 28 / 44 / 68. Titulares con serif del sistema. */
 h1, h2, .origin-sample h2, #lote-confirmacion h3, .passport-document .passport-identity h3, .origin-intent h3,
@@ -1340,8 +1340,8 @@ h1, h2, .origin-sample h2, #lote-confirmacion h3, .passport-document .passport-i
 
 /* Tarjeta-documento del hero */
 .origin-sample { position: relative; border-radius: var(--radius-card); padding: 28px 32px 24px; }
-.origin-sample-heading { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: var(--color-muted); }
-.origin-sample-heading span:last-child { font-size: 11px; font-weight: 600; }
+.origin-sample-heading { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: var(--color-muted); }
+.origin-sample-heading span:last-child { font-size: 12px; font-weight: 600; }
 .origin-sample-caption { margin-top: 16px; color: var(--color-muted); }
 .origin-sample h2 { font-size: clamp(32px, 2rem + 1vw, 42px); line-height: 1.1; color: var(--color-text); padding-right: 96px; }
 .origin-lot-code { font-size: 15px; }
@@ -1404,7 +1404,7 @@ h1, h2, .origin-sample h2, #lote-confirmacion h3, .passport-document .passport-i
 #tecnologia .tech-card h3 { color: var(--color-footer-text); font-family: var(--font-head); font-weight: 400; font-size: 24px; }
 #tecnologia .tech-card p { color: #CFD8D1; font-size: 16px; }
 #videos .video-card, .benefit-feature { border-radius: var(--radius-card); }
-.tech-tag { display: block; margin-bottom: 8px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-gold); }
+.tech-tag { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-gold); }
 .cta-section { background: var(--color-background); border-top: 1px solid var(--color-border); }
 .cta-section h2 { color: var(--color-text); font-size: clamp(30px, 1.6rem + 1.2vw, 40px); }
 .footer-logo { border-radius: var(--radius-control); }
@@ -1486,7 +1486,7 @@ h1, h2, .origin-sample h2, #lote-confirmacion h3, .passport-document .passport-i
 .ink-underline path { fill: none; stroke: var(--color-accent); stroke-width: 2.6; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
 .origin-sample { isolation: isolate; }
 .origin-sample::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 150px; z-index: -1; border-radius: inherit; pointer-events: none; background: repeating-radial-gradient(circle at 88% -10%, transparent 0 6px, rgba(27, 67, 50, .075) 6px 7px); -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
-.origin-mrz { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--color-border-control); font-family: var(--font-mono); font-size: 11px; line-height: 1.5; letter-spacing: .08em; color: var(--color-muted); overflow: hidden; white-space: nowrap; }
+.origin-mrz { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--color-border-control); font-family: var(--font-mono); font-size: 12px; line-height: 1.5; letter-spacing: .08em; color: var(--color-muted); overflow: hidden; white-space: nowrap; }
 
 /* Hoja de ruta de «Visión tecnológica» */
 .roadmap { display: block; width: 100%; max-width: 440px; height: auto; margin-top: 32px; overflow: visible; }
