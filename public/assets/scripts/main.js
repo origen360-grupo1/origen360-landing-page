@@ -210,6 +210,8 @@ const alertReasons = congelarDatos({
         review: 'Revisa la etapa Transporte en Trazabilidad y compárala con la fecha de entrega registrada.'
     }
 });
+// i18n: English product names accepted by the search (the interface can be shown in English).
+const productSearchAliases = congelarDatos({ 'Palta Hass': 'hass avocado', 'Café en grano': 'coffee beans' });
 const reasonUnavailable = 'Motivo no disponible: el registro de demostración no describe la condición que originó el aviso.';
 
 function normalizarCodigo(valor) {
@@ -426,7 +428,7 @@ function resolverBusqueda(entrada, modo = 'general', lotes = Object.values(datos
     };
     const palabras = normalizarTexto(valor).split(' ');
     const coincidencias = lotes.filter(function (lote) {
-        const nombre = normalizarTexto(typeof lote.producto === 'string' ? lote.producto : '');
+        const nombre = normalizarTexto(typeof lote.producto === 'string' ? lote.producto + ' ' + (productSearchAliases[lote.producto] || '') : '');
         return palabras.every(function (palabra) { return nombre.includes(palabra); });
     });
     return {
@@ -1850,7 +1852,13 @@ function renderDiscrepancy() {
     }
     if (registroVisible) {
         document.getElementById('recepcion-discrepancia-resumen').textContent = (lectura.estado === 'pendiente' ? 'Pendiente de revisión' : 'Revisada') + ' · ' + discrepancyTypes[lectura.registro.tipo];
-        document.getElementById('recepcion-discrepancia-detalle').textContent = lectura.registro.nota + ' (' + formatearFechaRecepcion(lectura.registro.fechaHora) + ')';
+        // The visitor's own words are shown as typed: data-i18n-skip keeps them out of the translation.
+        const notaVisible = document.createElement('span');
+        notaVisible.setAttribute('data-i18n-skip', '');
+        notaVisible.textContent = lectura.registro.nota;
+        const fechaVisible = document.createElement('span');
+        fechaVisible.textContent = ' (' + formatearFechaRecepcion(lectura.registro.fechaHora) + ')';
+        document.getElementById('recepcion-discrepancia-detalle').replaceChildren(notaVisible, fechaVisible);
     }
 }
 
