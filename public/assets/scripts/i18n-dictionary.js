@@ -925,7 +925,16 @@
         "Volver a revisar los datos": "Go back to review the data",
         "Volver al inicio ↑": "Back to top ↑",
         "Volver al pasaporte": "Back to the passport",
-        "Ya existe una revisión local; puedes consultar su registro.": "A local review already exists; you can view its record."
+        "Ya existe una revisión local; puedes consultar su registro.": "A local review already exists; you can view its record.",
+        // v3.1.0: QR scanner (jsQR fallback and image reading)
+        "Usa la cámara o una imagen del QR. El ingreso manual siempre está disponible.": "Use the camera or an image of the QR. Manual entry is always available.",
+        "Leer QR desde imagen": "Read QR from image",
+        "La lectura se hace en tu navegador, con su lector nativo o con jsQR. No se simulan reconocimientos ni se envían imágenes a servidores.": "Reading happens in your browser, with its native reader or with jsQR. No recognitions are simulated and no images are sent to servers.",
+        "Lector QR disponible en este navegador. Pulsa Activar cámara y permite su uso. También puedes leer una imagen o ingresar el código.": "QR reader available in this browser. Press Turn on camera and allow its use. You can also read an image or enter the code.",
+        "El archivo elegido no es una imagen. Elige una foto o captura del QR, o ingresa el código.": "The chosen file is not an image. Choose a photo or screenshot of the QR, or enter the code.",
+        "Leyendo el QR de la imagen…": "Reading the QR from the image…",
+        "No encontramos un QR legible en la imagen. Prueba con una foto más nítida o ingresa el código.": "We found no readable QR in the image. Try a sharper photo or enter the code.",
+        "No pudimos abrir la imagen. Prueba con otra o ingresa el código.": "We could not open the image. Try another one or enter the code."
         })
     });
     if (typeof module !== 'undefined' && module.exports) module.exports = dictionary;
