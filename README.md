@@ -64,7 +64,7 @@ Las contribuciones de cada integrante pueden consultarse en el historial de comm
 - **Resultados de laboratorio ilustrativos (TB2, H06):** tabla de parámetros de muestra rotulada como simulación, con fuente, fecha y alcance, y estado explícito de documento no disponible.
 - **Motivo de cada alerta (TB2, H08)** y qué revisar, en la tarjeta y en el detalle.
 - **Ayuda con el código (TB2, H03):** si se escribe `0360` (cero) se sugiere `O360` (letra O). La búsqueda también acepta los nombres en inglés (*avocado*, *coffee*).
-- **Videos About-The-Product y About-The-Team (TB2):** sección «Sobre el proyecto» con reproductor que no contacta a YouTube hasta pulsar «Reproducir». El video del equipo aún no existe y se muestra como «Video en preparación», sin enlaces inventados.
+- **Videos About-The-Product y About-The-Team (TB2):** sección «Sobre el proyecto» con reproductor que no contacta a YouTube hasta pulsar «Reproducir». El equipo facilitó el enlace del About-The-Team el 27/11/2026: https://youtu.be/rwd8CnueHS8. Ambos videos disponen de enlace alternativo a YouTube.
 
 **Lotes de demostración**
 
@@ -175,7 +175,7 @@ node scripts/check-pages.mjs  # preflight de publicación en GitHub Pages
 - Los videos son ilustrativos: muestran actividades agrícolas generales y no documentan los lotes de ejemplo. Pesan en conjunto unos 62 MB.
 - Las funcionalidades de «visión tecnológica» son propuestas futuras.
 - **Traducción:** el texto fuente está en español y el inglés se aplica en el navegador. El archivo CSV de reportes conserva encabezados y valores en español. Un texto nuevo sin entrada en `i18n-dictionary.js` se muestra en español.
-- **Video About-The-Team:** pendiente de grabación y publicación. Para mostrarlo basta con escribir su ID real de YouTube en `video-config.js`.
+- **Video About-The-Team:** ID configurado (`rwd8CnueHS8`), facilitado por el equipo el 27/11/2026. Comprobar manualmente la reproducción en YouTube y en la página publicada.
 
 ## 10. Créditos, procedencia y uso de IA
 

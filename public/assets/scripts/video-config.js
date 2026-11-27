@@ -11,7 +11,7 @@
             verifiedOn: '2026-11-26'
         }),
         aboutTeam: Object.freeze({
-            youtubeId: null, // pending: the team video has not been recorded yet
+            youtubeId: 'rwd8CnueHS8', // enlace facilitado por el equipo el 2026-11-27
             title: 'Origen360 Perú | Video About-the-Team',
             channel: null,
             verifiedOn: null

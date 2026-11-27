@@ -143,14 +143,16 @@ test('V08 — H08: motivo y qué revisar en las alertas', async () => {
 test('V09 — videos About: configuración central, fachada sin reproductor roto', () => {
     assert.equal(VIDEOS.aboutProduct.youtubeId, '6W1tjjV5K4M');
     assert.equal(PLAYER.isValidVideoId(VIDEOS.aboutProduct.youtubeId), true);
-    assert.equal(VIDEOS.aboutTeam.youtubeId, null, 'el video del equipo sigue pendiente; no se inventa un ID');
-    assert.equal(PLAYER.isValidVideoId(VIDEOS.aboutTeam.youtubeId), false);
+    assert.equal(VIDEOS.aboutTeam.youtubeId, 'rwd8CnueHS8', 'ID facilitado por el equipo');
+    assert.equal(PLAYER.isValidVideoId(VIDEOS.aboutTeam.youtubeId), true);
+    assert.equal(PLAYER.embedUrl(VIDEOS.aboutTeam.youtubeId), 'https://www.youtube-nocookie.com/embed/rwd8CnueHS8?autoplay=1&rel=0');
+    assert.equal(PLAYER.watchUrl(VIDEOS.aboutTeam.youtubeId), 'https://www.youtube.com/watch?v=rwd8CnueHS8');
     assert.equal(PLAYER.isValidVideoId('abc'), false);
     assert.equal(PLAYER.embedUrl('6W1tjjV5K4M'), 'https://www.youtube-nocookie.com/embed/6W1tjjV5K4M?autoplay=1&rel=0');
     assert.equal(PLAYER.watchUrl('6W1tjjV5K4M'), 'https://www.youtube.com/watch?v=6W1tjjV5K4M');
     assert(!/<iframe/i.test(html), 'no se carga YouTube hasta que el visitante pulsa reproducir');
     const youtubeLinks = [...html.matchAll(/https:\/\/(?:www\.)?youtu[^"' ]+/g)].map(m => m[0]);
-    assert.deepEqual([...new Set(youtubeLinks)], ['https://www.youtube.com/watch?v=6W1tjjV5K4M'], 'solo el enlace verificado');
+    assert.deepEqual([...new Set(youtubeLinks)], ['https://www.youtube.com/watch?v=6W1tjjV5K4M', 'https://www.youtube.com/watch?v=rwd8CnueHS8'], 'enlaces de los dos videos del proyecto');
     assert.match(html, /data-video-slot="aboutProduct"/);
     assert.match(html, /data-video-slot="aboutTeam"/);
     assert.match(html, /<a href="#sobre-origen360">Sobre el proyecto<\/a>/);
