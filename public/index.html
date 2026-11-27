@@ -16,6 +16,8 @@
     <script src="assets/scripts/theme.js" defer></script>
     <script src="assets/scripts/qr.js" defer></script>
     <script src="assets/scripts/tour.js" defer></script>
+    <script src="assets/scripts/video-config.js" defer></script>
+    <script src="assets/scripts/about-videos.js" defer></script>
     <script src="assets/scripts/reportes-datos.js" defer></script>
     <script src="assets/scripts/sesion.js" defer></script>
     <script src="assets/scripts/reportes.js" defer></script>
@@ -591,6 +593,36 @@
             </div>
         </section>
 
+        <!-- About-The-Product y About-The-Team (configuración centralizada en assets/scripts/video-config.js) -->
+        <section class="section about-videos" id="sobre-origen360" aria-labelledby="about-videos-titulo">
+            <div class="section-title">
+                <span class="overline">SOBRE EL PROYECTO</span>
+                <h2 id="about-videos-titulo">Conoce Origen360 y a su equipo</h2>
+                <p>La propuesta de Origen360 Perú contada por su equipo, y quiénes están detrás del proyecto.</p>
+            </div>
+            <div class="about-video-grid">
+                <article class="about-video-card" data-video-slot="aboutProduct" aria-labelledby="about-product-titulo">
+                    <div class="about-video-frame"><p class="about-video-noscript">Activa JavaScript para reproducir el video aquí, o ábrelo en YouTube.</p></div>
+                    <div class="about-video-info">
+                        <span class="video-numero">ABOUT-THE-PRODUCT</span>
+                        <h3 id="about-product-titulo">Sobre el producto</h3>
+                        <p>Propuesta de negocio y características principales de Origen360 Perú.</p>
+                        <a class="text-btn about-video-link" href="https://www.youtube.com/watch?v=6W1tjjV5K4M" target="_blank" rel="noopener noreferrer">Ver en YouTube <span class="sr-only">(se abre en una pestaña nueva)</span></a>
+                        <p class="about-video-status sr-only" role="status" aria-live="polite"></p>
+                    </div>
+                </article>
+                <article class="about-video-card" data-video-slot="aboutTeam" aria-labelledby="about-team-titulo">
+                    <div class="about-video-frame"><p class="about-video-noscript">Video en preparación.</p></div>
+                    <div class="about-video-info">
+                        <span class="video-numero">ABOUT-THE-TEAM</span>
+                        <h3 id="about-team-titulo">Sobre el equipo</h3>
+                        <p>Gaviria Huaman, Gian Franco (Team Leader) y Paredes Ortega, Cristhian.</p>
+                        <p class="about-video-status sr-only" role="status" aria-live="polite"></p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
         <!-- Público objetivo -->
         <section class="section para-quien" id="para-quien">
             <div class="section-title">
@@ -743,7 +775,7 @@
     <footer class="footer">
         <div class="footer-main">
             <div class="footer-brand"><img src="assets/images/logo-origen360.png" alt="Origen360 Perú" class="footer-logo" width="2048" height="682" loading="lazy"><p>Información agrícola con origen, contexto y límites claros.</p></div>
-            <nav class="footer-links" aria-labelledby="footer-explorar"><h2 id="footer-explorar">Explorar</h2><a href="#consulta">Consultar lote</a><a class="acceso-alertas" href="#consulta">Alertas</a><a href="#como-funciona">Cómo funciona</a><a href="#videos">Videos</a></nav>
+            <nav class="footer-links" aria-labelledby="footer-explorar"><h2 id="footer-explorar">Explorar</h2><a href="#consulta">Consultar lote</a><a class="acceso-alertas" href="#consulta">Alertas</a><a href="#como-funciona">Cómo funciona</a><a href="#videos">Videos</a><a href="#sobre-origen360">Sobre el proyecto</a></nav>
             <div class="footer-commercial"><h2>Comerciantes e información</h2><a class="acceso-recepcion" href="#consulta">Recepción de mercadería <span aria-hidden="true">→</span></a><p>Proyecto académico. La revisión comercial se guarda únicamente en este navegador.</p><h2>Integrantes</h2><p>Gaviria Huaman, Gian Franco<br>Paredes Ortega, Cristhian</p><a href="#inicio">Volver al inicio ↑</a></div>
         </div>
         <div class="footer-bottom"><p>© <span id="anio">2026</span> Origen360 Perú</p><p>Datos simulados, sin verificación oficial.</p></div>
