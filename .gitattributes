@@ -1,2 +1,7 @@
 # SVG de texto: conservar los bytes LF protegidos por T06.
 public/assets/images/*.svg text eol=lf
+# Dependencia de terceros copiada sin cambios: se guarda byte a byte (la prueba Q10 verifica su SHA-256).
+public/assets/vendor/jsqr/* -text
+# QR de demostración generados por scripts/generate-demo-qr.mjs.
+docs/qr/*.pdf binary
+docs/qr/*.png binary
