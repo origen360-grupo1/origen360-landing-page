@@ -13,7 +13,7 @@ Fuente literal: [Origen360_Requisitos_Codex_AV2.md](../Origen360_Requisitos_Code
 
 ## Resultado reproducible
 
-Resultado actual de `tests/run.mjs`: **54/54 pruebas satisfactorias**, sin omisiones (36 funcionales con DOM/APIs simulados, 8 técnicas y 10 de sesión/reportes). Una ejecución anterior de esta matriz, con 27 funcionales y 8 técnicas, dio 35/35. Las pruebas automáticas no incluyen navegador, cámara, recarga, lector ni decodificación reales; esos resultados siguen pendientes.
+Resultado actual de `tests/run.mjs` (v3.0.0): **63/63 pruebas satisfactorias**, sin omisiones (36 funcionales con DOM/APIs simulados, 8 técnicas, 10 de sesión/reportes y 9 de TB2 V3: idioma, discrepancias, laboratorio, motivos de alerta y videos). Las especificaciones Gherkin de `acceptance-tests/` (50 archivos, 145 escenarios) documentan estos criterios y no se ejecutan automáticamente. Una ejecución anterior de esta matriz, con 27 funcionales y 8 técnicas, dio 35/35. Las pruebas automáticas no incluyen navegador, cámara, recarga, lector ni decodificación reales; esos resultados siguen pendientes.
 
 ## Criterios
 
